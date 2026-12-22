@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DraftReview — ระบบตรวจร่างหนังสือ PDF</title>
+  <meta property="og:title" content="DraftReview — ระบบตรวจร่างหนังสือ PDF">
+  <meta property="og:description" content="เปิดเอกสารเพื่อตรวจร่างหนังสือออนไลน์">
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: system-ui, -apple-system, sans-serif; background: #f3f5f9; color: #1e293b;
+    }
+    .box { text-align: center; padding: 24px; }
+    .dot {
+      width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 12px;
+      background: #e57200; color: #fff; font-weight: 700; display: grid; place-items: center;
+    }
+    a { color: #e57200; text-decoration: none; font-weight: 600; }
+  </style>
+  <script>
+    (function () {
+      var TARGET = 'https://script.google.com/macros/s/AKfycbwx13m9fVJeB1YBvlfXJ9hhwTKnAF6gCeduQBZG4BGTZRoj01Rt4QGKifcn4IADQ8sa/exec';
+      var params = new URLSearchParams(window.location.search);
+      var doc = params.get('doc') || params.get('d') || '';
+      var url = doc ? (TARGET + '?doc=' + encodeURIComponent(doc)) : TARGET;
+      window.location.replace(url);
+    })();
+  </script>
+</head>
+<body>
+  <div class="box">
+    <div class="dot">DR</div>
+    <div>กำลังเปิดระบบ DraftReview...</div>
+    <p><a href="https://script.google.com/macros/s/AKfycbwx13m9fVJeB1YBvlfXJ9hhwTKnAF6gCeduQBZG4BGTZRoj01Rt4QGKifcn4IADQ8sa/exec">คลิกที่นี่หากหน้าเว็บไม่เปิดอัตโนมัติ</a></p>
+  </div>
+</body>
+</html>
