@@ -2067,16 +2067,16 @@
 
     .floating-tools {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 12px;
+      left: 10px;
       z-index: 25;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      padding: 6px;
-      border-radius: 14px;
-      max-height: calc(100% - 24px);
+      gap: 2px;
+      padding: 4px;
+      border-radius: 12px;
+      max-height: calc(100% - 20px);
       overflow-y: auto;
       scrollbar-width: none;
       user-select: none;
@@ -2090,22 +2090,23 @@
     .floating-tools.horizontal {
       flex-direction: row;
       flex-wrap: wrap;
-      max-width: calc(100% - 28px);
-      gap: 6px;
+      max-width: calc(100% - 24px);
+      gap: 5px;
+      padding: 5px 6px;
     }
 
     .floating-tools.collapsed {
-      padding: 4px;
-      border-radius: 12px;
+      padding: 3px;
+      border-radius: 11px;
     }
 
     .ft-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 2px;
+      gap: 1px;
       width: 100%;
-      padding-bottom: 4px;
+      padding-bottom: 3px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -2124,8 +2125,8 @@
 
     .ft-drag {
       cursor: grab;
-      padding: 3px 4px;
-      border-radius: 6px;
+      padding: 2px;
+      border-radius: 5px;
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
@@ -2140,10 +2141,10 @@
     }
 
     .ft-mini-btn {
-      width: 22px;
-      height: 22px;
+      width: 18px;
+      height: 18px;
       padding: 0;
-      border-radius: 6px;
+      border-radius: 5px;
       justify-content: center;
       border-color: transparent;
       background: transparent;
@@ -2163,10 +2164,10 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      width: 46px;
-      height: 46px;
-      padding: 4px;
-      border-radius: 9px;
+      width: 40px;
+      height: 40px;
+      padding: 3px;
+      border-radius: 8px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text);
@@ -2180,7 +2181,7 @@
     }
 
     .ft-collapsed-btn span {
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 600;
       line-height: 1;
       color: var(--text-muted);
@@ -2198,7 +2199,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       width: 100%;
     }
 
@@ -2210,14 +2211,14 @@
     }
 
     .ft-btn {
-      width: 58px;
-      padding: 6px 4px;
-      border-radius: 9px;
+      width: 42px;
+      padding: 4px 2px;
+      border-radius: 8px;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       border-color: transparent;
       background: transparent;
       color: var(--text);
@@ -2226,17 +2227,17 @@
     .floating-tools.horizontal .ft-btn {
       width: auto;
       flex-direction: row;
-      padding: 6px 10px;
-      gap: 6px;
+      padding: 5px 9px;
+      gap: 5px;
     }
 
     .ft-btn svg,
     .ft-collapsed-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 16px;
+      height: 16px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.75;
+      stroke-width: 1.8;
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
@@ -2244,8 +2245,8 @@
 
     .ft-mini-btn svg,
     .ft-drag svg {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.9;
@@ -2254,14 +2255,16 @@
     }
 
     .ft-label {
-      font-size: 10.5px;
-      font-weight: 500;
-      line-height: 1.1;
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
       white-space: nowrap;
     }
 
     .floating-tools.horizontal .ft-label {
-      font-size: 13px;
+      font-size: 12.5px;
+      letter-spacing: 0;
     }
 
     .ft-btn:hover {
@@ -2284,34 +2287,34 @@
     }
 
     .ft-sep {
-      width: 34px;
+      width: 26px;
       height: 1px;
       background: var(--border);
-      margin: 3px 0;
+      margin: 2px 0;
     }
 
     .floating-tools.horizontal .ft-sep {
       width: 1px;
-      height: 22px;
+      height: 20px;
       margin: 0 3px;
     }
 
     .ft-colors {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      padding: 4px 2px 2px;
+      gap: 4px;
+      padding: 2px 1px;
     }
 
     .floating-tools.horizontal .ft-colors {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       padding: 0 2px;
     }
 
     .floating-tools .color-dot {
-      width: 18px;
-      height: 18px;
+      width: 15px;
+      height: 15px;
     }
 
     .pdf-stage-wrap {
@@ -2376,6 +2379,17 @@
 
     #pdfCanvas {
       display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    #highlightCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      z-index: 2;
     }
 
     #guideCanvas {
@@ -2383,6 +2397,7 @@
       top: 0;
       left: 0;
       pointer-events: none;
+      z-index: 3;
     }
 
     #drawCanvas {
@@ -2390,6 +2405,57 @@
       top: 0;
       left: 0;
       cursor: grab;
+      z-index: 4;
+    }
+
+    #drawCanvas.select-mode {
+      pointer-events: none;
+    }
+
+    /* Adobe-Style Selectable PDF Text Layer */
+    .pdf-text-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      line-height: 1;
+      text-size-adjust: none;
+      -webkit-text-size-adjust: none;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      z-index: 2;
+    }
+
+    .pdf-text-layer.is-selectable {
+      pointer-events: auto;
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
+      z-index: 6;
+    }
+
+    .pdf-text-layer span,
+    .pdf-text-layer br {
+      color: transparent;
+      position: absolute;
+      white-space: pre;
+      cursor: text;
+      transform-origin: 0% 0%;
+    }
+
+    .pdf-text-layer .endOfContent {
+      display: block;
+      position: absolute;
+      inset: 100% 0 0;
+      z-index: -1;
+      cursor: default;
+      user-select: none;
+    }
+
+    .pdf-text-layer ::selection {
+      background: rgba(37, 99, 235, 0.28);
+      color: transparent;
     }
 
     #drawCanvas.drawing-mode {
@@ -4539,8 +4605,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 4px 2px 2px;
+      gap: 2px;
+      padding: 3px 0 1px;
       margin-top: 2px;
       border-top: 1px solid var(--border);
       width: 100%;
@@ -4552,13 +4618,14 @@
       border-left: 1px solid var(--border);
       margin-top: 0;
       padding: 0 2px 0 6px;
+      gap: 4px;
     }
 
     .stroke-btn {
-      width: 18px;
-      height: 18px;
+      width: 13px;
+      height: 16px;
       padding: 0;
-      border-radius: 5px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--surface-solid);
       color: var(--text);
@@ -4567,6 +4634,12 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+    }
+
+    .floating-tools.horizontal .stroke-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
     }
 
     .stroke-btn:hover {
@@ -4582,9 +4655,14 @@
 
     .stroke-line {
       display: block;
-      width: 11px;
+      width: 8px;
       border-radius: 999px;
       background: currentColor;
+    }
+
+    .floating-tools.horizontal .stroke-line,
+    .mob-stroke-btn .stroke-line {
+      width: 11px;
     }
 
     .mob-stroke-btn {
@@ -5490,6 +5568,14 @@
 
                 <div class="ft-sep"></div>
 
+                <button type="button" class="ft-btn tool-btn" data-tool="select" onclick="setTool('select')"
+                  title="เมาส์เลือกข้อความใน PDF (ลากคลุมแล้วกด Ctrl+C เพื่อคัดลอก)">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 3l14 9-6.2 1.6L10.2 20 5 3z" />
+                  </svg>
+                  <span class="ft-label">เลือก</span>
+                </button>
+
                 <button type="button" class="ft-btn tool-btn active" data-tool="pan" onclick="setTool('pan')"
                   title="เลื่อน/อ่าน และคลิกเลือกจุดที่วงไว้">
                   <svg viewBox="0 0 24 24">
@@ -5537,7 +5623,7 @@
                 </button>
 
                 <button type="button" class="ft-btn tool-btn" data-tool="highlight" onclick="setTool('highlight')"
-                  title="ไฮไลต์">
+                  title="ไฮไลต์สไตล์ GoodNotes (ลากตรง/ตามแนวตัวอักษรอัตโนมัติ ตัวอักษรคมชัด)">
                   <svg viewBox="0 0 24 24">
                     <path d="m9 11-6 6v3h9l3-3" />
                     <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
@@ -5699,7 +5785,9 @@
                 <canvas id="rulerLeft" class="ruler-left hidden"></canvas>
                 <div class="canvas-container" id="canvasContainer">
                   <canvas id="pdfCanvas"></canvas>
+                  <canvas id="highlightCanvas"></canvas>
                   <canvas id="guideCanvas"></canvas>
+                  <div id="pdfTextLayer" class="pdf-text-layer"></div>
                   <canvas id="drawCanvas" class="pan-mode"></canvas>
                   <div id="canvasHoverTip" class="canvas-hover-tip hidden"></div>
                   <div id="inlineTextEditor" class="inline-text-editor hidden">
@@ -9483,13 +9571,23 @@
     }
 
     const pdfCanvas = document.getElementById('pdfCanvas');
+    const highlightCanvas = document.getElementById('highlightCanvas');
     const guideCanvas = document.getElementById('guideCanvas');
     const drawCanvas = document.getElementById('drawCanvas');
+    const textLayerEl = document.getElementById('pdfTextLayer');
     const ctx = pdfCanvas.getContext('2d');
     // จำกัด DPR ไม่เกิน 2 เพื่อลดการใช้ RAM บน iPhone/iPad จอ 3x ลงกว่าครึ่ง โดยยังคงความคมชัด
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    if (state.activeTextLayerTask) {
+      try { state.activeTextLayerTask.cancel(); } catch (e) { }
+      state.activeTextLayerTask = null;
+    }
+    if (textLayerEl) textLayerEl.innerHTML = '';
+
     let displayW = 800, displayH = 1100;
+    let renderedPdfPage = null;
+    let renderedPdfViewport = null;
 
     if (state.pdfDoc) {
       const page = await state.pdfDoc.getPage(state.pageNum);
@@ -9520,6 +9618,8 @@
         if (state.activePdfRenderTask === task) state.activePdfRenderTask = null;
       }
       if (state.renderPageJobId !== myRender) return;
+      renderedPdfPage = page;
+      renderedPdfViewport = viewport;
     } else if (state.activeImage) {
       const rot = ((state.pageRotation || 0) % 360 + 360) % 360;
       const swap = rot === 90 || rot === 270;
@@ -9548,12 +9648,38 @@
     state.displayW = displayW;
     state.displayH = displayH;
 
-    [guideCanvas, drawCanvas].forEach(c => {
+    [highlightCanvas, guideCanvas, drawCanvas].filter(Boolean).forEach(c => {
       c.width = pdfCanvas.width;
       c.height = pdfCanvas.height;
       c.style.width = displayW + 'px';
       c.style.height = displayH + 'px';
     });
+
+    if (textLayerEl) {
+      textLayerEl.style.width = displayW + 'px';
+      textLayerEl.style.height = displayH + 'px';
+      if (renderedPdfPage && renderedPdfViewport && typeof pdfjsLib !== 'undefined' && typeof pdfjsLib.renderTextLayer === 'function') {
+        textLayerEl.style.setProperty('--scale-factor', String(renderedPdfViewport.scale));
+        (async () => {
+          try {
+            const textContent = await renderedPdfPage.getTextContent();
+            if (state.renderPageJobId !== myRender) return;
+            textLayerEl.innerHTML = '';
+            const tlTask = pdfjsLib.renderTextLayer({
+              textContentSource: textContent,
+              container: textLayerEl,
+              viewport: renderedPdfViewport,
+              textDivs: []
+            });
+            state.activeTextLayerTask = tlTask;
+            if (tlTask && tlTask.promise) await tlTask.promise;
+          } catch (e) {
+          } finally {
+            if (state.renderPageJobId === myRender) state.activeTextLayerTask = null;
+          }
+        })();
+      }
+    }
 
     const pct = Math.round(state.scale * 100) + '%';
     document.getElementById('zoomLabel').textContent = pct;
@@ -9634,7 +9760,7 @@
         a.version === state.activeFile.version - 1 && a.page_num === state.pageNum
       );
       prevAnnos.forEach(a => {
-        drawSingleShape(ctx, state.displayW, state.displayH, a.shape, `v${a.version}`, { ghost: true });
+        drawSingleShape(ctx, state.displayW, state.displayH, a.shape, `v${a.version}`, { ghost: true, exportMultiply: true });
       });
     }
 
@@ -9644,7 +9770,8 @@
       drawSingleShape(ctx, state.displayW, state.displayH, a.shape, String(idx + 1), {
         resolved: a.resolved,
         selected: false,
-        editing: false
+        editing: false,
+        exportMultiply: true
       });
     });
 
@@ -10079,15 +10206,36 @@
     // ================= DRAWING, MOVE, HIT-TEST & MEASURE LAYER =================
     function syncCanvasCursorClass() {
       const dc = document.getElementById('drawCanvas');
+      const tl = document.getElementById('pdfTextLayer');
       dc.style.cursor = '';
-      dc.classList.remove('pan-mode', 'drawing-mode', 'move-mode');
+      dc.classList.remove('pan-mode', 'drawing-mode', 'move-mode', 'select-mode');
+      const isSelectText = !state.movePendingMode && state.tool === 'select';
+      if (tl) tl.classList.toggle('is-selectable', isSelectText);
       if (state.movePendingMode) {
         dc.classList.add('move-mode');
+      } else if (isSelectText) {
+        dc.classList.add('select-mode');
       } else if (state.tool === 'pan') {
         dc.classList.add('pan-mode');
       } else {
         dc.classList.add('drawing-mode');
       }
+      if (!isSelectText) {
+        try {
+          const sel = window.getSelection();
+          if (sel && !sel.isCollapsed && tl && tl.contains(sel.anchorNode)) {
+            sel.removeAllRanges();
+          }
+        } catch (e) { }
+      }
+    }
+
+    const pdfTextLayerEl = document.getElementById('pdfTextLayer');
+    if (pdfTextLayerEl) {
+      pdfTextLayerEl.addEventListener('copy', () => {
+        const txt = window.getSelection ? String(window.getSelection().toString() || '').trim() : '';
+        if (txt) showToast('คัดลอกข้อความจาก PDF แล้ว');
+      });
     }
 
     function setTool(tool) {
@@ -10097,6 +10245,10 @@
       }
       const prevTool = state.tool;
       if (tool !== 'text') cancelInlineText();
+      if (tool === 'select') {
+        clearSelectedAnnotation();
+        if (state.activeImage) showToast('ไฟล์รูปภาพไม่มีชั้นข้อความให้คัดลอก');
+      }
       if (!DRAW_TOOLS.includes(tool)) state.customCatInputOpen = false;
       state.tool = tool;
       state.movePendingMode = false;
@@ -10879,10 +11031,18 @@
         const bx = Math.max(14, shape.points[0].x * w);
         const by = Math.max(14, shape.points[0].y * h);
         if (Math.hypot(px - bx, py - by) <= 18) return true;
+        const hitRad = shape.type === 'highlight'
+          ? Math.max(14, (shape.lineHeightNorm ? shape.lineHeightNorm * h * 0.65 : w * 0.014))
+          : 14;
         for (let i = 0; i < shape.points.length; i++) {
           const sx = shape.points[i].x * w;
           const sy = shape.points[i].y * h;
-          if (Math.hypot(px - sx, py - sy) <= 16) return true;
+          if (Math.hypot(px - sx, py - sy) <= hitRad) return true;
+          if (i > 0) {
+            const prevX = shape.points[i - 1].x * w;
+            const prevY = shape.points[i - 1].y * h;
+            if (distToSegment(px, py, prevX, prevY, sx, sy) <= hitRad) return true;
+          }
         }
       }
       return false;
@@ -10903,6 +11063,74 @@
         }
       }
       return null;
+    }
+
+    function getGoodNotesHighlightTint(hex) {
+      const key = String(hex || '').toLowerCase();
+      if (key === '#eab308') return { color: '#fef08a', alpha: 0.92 };
+      if (key === '#16a34a') return { color: '#86efac', alpha: 0.78 };
+      if (key === '#2563eb') return { color: '#93c5fd', alpha: 0.76 };
+      if (key === '#dc2626') return { color: '#fda4af', alpha: 0.76 };
+      return { color: hex || '#fef08a', alpha: 0.68 };
+    }
+
+    function findTextLineSnapAt(normPos) {
+      const tl = document.getElementById('pdfTextLayer');
+      const container = document.getElementById('canvasContainer');
+      if (!tl || !container) return null;
+      const spans = tl.querySelectorAll('span');
+      if (!spans || spans.length === 0) return null;
+      const cr = container.getBoundingClientRect();
+      if (cr.width <= 0 || cr.height <= 0) return null;
+
+      const targetX = cr.left + normPos.x * cr.width;
+      const targetY = cr.top + normPos.y * cr.height;
+
+      let best = null;
+      let bestScore = Infinity;
+
+      for (let i = 0; i < spans.length; i++) {
+        const sp = spans[i];
+        if (!sp.textContent || !sp.textContent.trim()) continue;
+        const r = sp.getBoundingClientRect();
+        if (r.width < 2 || r.height < 4 || r.height > cr.height * 0.12) continue;
+        const midY = (r.top + r.bottom) / 2;
+        const dy = Math.abs(targetY - midY);
+        if (dy > Math.max(14, r.height * 0.85)) continue;
+        const dx = targetX < r.left ? (r.left - targetX) : (targetX > r.right ? (targetX - r.right) : 0);
+        if (dx > 80) continue;
+        const score = dy * 2 + dx * 0.25;
+        if (score < bestScore) {
+          bestScore = score;
+          best = { r, midY, h: r.height };
+        }
+      }
+
+      if (!best) return null;
+
+      // รวบรวมช่วงข้อความทั้งหมดในบรรทัดเดียวกันเพื่อหาแกนกลาง Y และความสูงบรรทัดที่แม่นยำ
+      let sumMidY = 0;
+      let sumH = 0;
+      let count = 0;
+      const tolY = Math.max(6, best.h * 0.45);
+      for (let i = 0; i < spans.length; i++) {
+        const sp = spans[i];
+        if (!sp.textContent || !sp.textContent.trim()) continue;
+        const r = sp.getBoundingClientRect();
+        if (r.width < 2 || r.height < 4 || r.height > cr.height * 0.12) continue;
+        const midY = (r.top + r.bottom) / 2;
+        if (Math.abs(midY - best.midY) <= tolY) {
+          sumMidY += midY;
+          sumH += r.height;
+          count++;
+        }
+      }
+
+      const avgMidY = count > 0 ? (sumMidY / count) : best.midY;
+      const avgH = count > 0 ? (sumH / count) : best.h;
+      const yCenterNorm = Math.max(0.005, Math.min(0.995, (avgMidY - cr.top) / cr.height));
+      const lineHeightNorm = Math.max(0.012, Math.min(0.055, (avgH * 1.18) / cr.height));
+      return { yCenterNorm, lineHeightNorm };
     }
 
     function getNormPos(e) {
@@ -11164,7 +11392,21 @@
       const sw = Number(state.strokeWidth || 3);
       if (state.tool === 'circle' || state.tool === 'rect' || state.tool === 'line') {
         state.draftShape = { type: state.tool, color: state.color, strokeWidth: sw, x1: p.x, y1: p.y, x2: p.x, y2: p.y };
+      } else if (state.tool === 'highlight') {
+        const snap = findTextLineSnapAt(p);
+        state.highlightSnap = snap;
+        const startPt = snap ? { x: p.x, y: snap.yCenterNorm } : p;
+        state.draftShape = {
+          type: 'highlight',
+          color: state.color,
+          strokeWidth: sw,
+          straight: Boolean(snap),
+          points: [startPt],
+          rawPoints: [p]
+        };
+        if (snap) state.draftShape.lineHeightNorm = snap.lineHeightNorm;
       } else {
+        state.highlightSnap = null;
         state.draftShape = { type: state.tool, color: state.color, strokeWidth: sw, points: [p] };
       }
     });
@@ -11307,6 +11549,41 @@
         }
         state.draftShape.x2 = tx;
         state.draftShape.y2 = ty;
+      } else if (state.draftShape.type === 'highlight') {
+        const raw = state.draftShape.rawPoints || (state.draftShape.rawPoints = [state.draftShape.points[0]]);
+        const lastRaw = raw[raw.length - 1];
+        if (Math.hypot(p.x - lastRaw.x, p.y - lastRaw.y) > 0.003) raw.push(p);
+        const startRaw = raw[0];
+        const dxPx = Math.abs(p.x - startRaw.x) * state.displayW;
+        const dyPx = Math.abs(p.y - startRaw.y) * state.displayH;
+        const snap = state.highlightSnap;
+
+        if (snap && (e.shiftKey || dyPx <= Math.max(22, snap.lineHeightNorm * state.displayH * 1.45))) {
+          state.draftShape.straight = true;
+          state.draftShape.lineHeightNorm = snap.lineHeightNorm;
+          state.draftShape.points = [
+            { x: startRaw.x, y: snap.yCenterNorm },
+            { x: p.x, y: snap.yCenterNorm }
+          ];
+        } else if (e.shiftKey || (dxPx > 12 && dyPx < Math.max(16, dxPx * 0.18))) {
+          state.draftShape.straight = true;
+          delete state.draftShape.lineHeightNorm;
+          state.draftShape.points = [
+            { x: startRaw.x, y: startRaw.y },
+            { x: p.x, y: startRaw.y }
+          ];
+        } else if (dyPx > 12 && dxPx < Math.max(16, dyPx * 0.18)) {
+          state.draftShape.straight = true;
+          delete state.draftShape.lineHeightNorm;
+          state.draftShape.points = [
+            { x: startRaw.x, y: startRaw.y },
+            { x: startRaw.x, y: p.y }
+          ];
+        } else {
+          state.draftShape.straight = false;
+          delete state.draftShape.lineHeightNorm;
+          state.draftShape.points = raw.slice();
+        }
       } else {
         const pts = state.draftShape.points;
         const last = pts[pts.length - 1];
@@ -11479,10 +11756,17 @@
       if (state.drawPointerId != null && e.pointerId !== state.drawPointerId) return;
       state.isDrawing = false;
       state.drawPointerId = null;
+      state.highlightSnap = null;
       const shape = state.draftShape;
       state.draftShape = null;
+      if (shape && shape.rawPoints) delete shape.rawPoints;
 
       if ((shape.type === 'circle' || shape.type === 'rect' || shape.type === 'line') && Math.hypot(shape.x2 - shape.x1, shape.y2 - shape.y1) < 0.012) {
+        redrawAnnotations();
+        return;
+      }
+      if (shape.type === 'highlight' && shape.points && shape.points.length === 2 &&
+          Math.hypot(shape.points[1].x - shape.points[0].x, shape.points[1].y - shape.points[0].y) < 0.008) {
         redrawAnnotations();
         return;
       }
@@ -11497,6 +11781,7 @@
       }
 
       const r4 = n => Math.round(n * 10000) / 10000;
+      if (shape.lineHeightNorm) shape.lineHeightNorm = r4(shape.lineHeightNorm);
       if (shape.type === 'circle' || shape.type === 'rect' || shape.type === 'line') {
         shape.x1 = r4(shape.x1); shape.y1 = r4(shape.y1);
         shape.x2 = r4(shape.x2); shape.y2 = r4(shape.y2);
@@ -11614,7 +11899,9 @@
       }
       if (Array.isArray(shape.points) && shape.points.length > 0) {
         let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-        const extra = shape.type === 'highlight' ? Math.max(7, w * 0.011) : 2;
+        const extra = shape.type === 'highlight'
+          ? (shape.lineHeightNorm ? Math.max(6, shape.lineHeightNorm * h * 0.55) : Math.max(7, w * 0.011))
+          : 2;
         shape.points.forEach(pt => {
           const x = pt.x * w, y = pt.y * h;
           minX = Math.min(minX, x - extra);
@@ -11675,72 +11962,102 @@
 
       ctx.save();
       const isHighlight = shape.type === 'highlight';
-      ctx.strokeStyle = shape.color || '#dc2626';
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.globalAlpha = opts.ghost ? 0.32 : (isHighlight ? 0.38 : (opts.resolved ? 0.4 : 0.95));
-      if (opts.ghost) ctx.setLineDash([6, 4]);
-      else if (opts.editing) ctx.setLineDash([8, 4]);
       const sw = Number(shape.strokeWidth || 3);
       const hlMul = sw <= 2 ? 0.72 : (sw >= 5 ? 1.45 : 1.0);
-      ctx.lineWidth = isHighlight
-        ? Math.max(10, w * 0.022 * hlMul)
-        : ((opts.selected || opts.editing) ? sw + 1.5 : sw);
 
       let badgeX = 0, badgeY = 0;
 
-      if (shape.type === 'circle') {
-        const cx = ((shape.x1 + shape.x2) / 2) * w;
-        const cy = ((shape.y1 + shape.y2) / 2) * h;
-        const rx = Math.abs(shape.x2 - shape.x1) * w / 2;
-        const ry = Math.abs(shape.y2 - shape.y1) * h / 2;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, Math.max(4, rx), Math.max(4, ry), 0, 0, Math.PI * 2);
-        ctx.stroke();
-        badgeX = Math.min(shape.x1, shape.x2) * w;
-        badgeY = Math.min(shape.y1, shape.y2) * h;
-      } else if (shape.type === 'rect') {
-        const rx = Math.min(shape.x1, shape.x2) * w;
-        const ry = Math.min(shape.y1, shape.y2) * h;
-        const rw = Math.abs(shape.x2 - shape.x1) * w;
-        const rh = Math.abs(shape.y2 - shape.y1) * h;
-        ctx.beginPath();
-        ctx.rect(rx, ry, Math.max(4, rw), Math.max(4, rh));
-        ctx.stroke();
-        badgeX = rx;
-        badgeY = ry;
-      } else if (shape.type === 'line') {
-        const x1 = shape.x1 * w, y1 = shape.y1 * h, x2 = shape.x2 * w, y2 = shape.y2 * h;
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.stroke();
-        badgeX = x1;
-        badgeY = y1;
-      } else if (shape.type === 'text') {
-        const fontPx = getTextFontPx(shape.fontSizePt || 16, h);
-        const lines = String(shape.text || '').split('\n');
-        const lineH = fontPx * 1.25;
-        const tx = shape.x * w;
-        const ty = shape.y * h;
-        ctx.font = `${shape.bold ? 'bold ' : ''}${fontPx.toFixed(1)}px 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif`;
-        ctx.fillStyle = shape.color || '#dc2626';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
-        lines.forEach((line, idx) => {
-          ctx.fillText(line, tx, ty + idx * lineH);
-        });
-        badgeX = tx;
-        badgeY = Math.max(14, ty - 8);
-      } else if (Array.isArray(shape.points) && shape.points.length > 0) {
-        ctx.beginPath();
-        ctx.moveTo(shape.points[0].x * w, shape.points[0].y * h);
-        for (let i = 1; i < shape.points.length; i++) {
-          ctx.lineTo(shape.points[i].x * w, shape.points[i].y * h);
+      if (isHighlight && Array.isArray(shape.points) && shape.points.length > 0) {
+        const targetCtx = opts.hlCtx || ctx;
+        const tint = getGoodNotesHighlightTint(shape.color);
+        const hlAlpha = opts.ghost ? 0.35 : (opts.resolved ? 0.38 : tint.alpha);
+        const hlLineW = shape.lineHeightNorm
+          ? Math.max(10, shape.lineHeightNorm * h * hlMul)
+          : Math.max(12, w * 0.022 * hlMul);
+
+        targetCtx.save();
+        if (!opts.hlCtx && opts.exportMultiply) {
+          targetCtx.globalCompositeOperation = 'multiply';
         }
-        ctx.stroke();
+        targetCtx.strokeStyle = tint.color;
+        targetCtx.lineCap = shape.straight ? 'butt' : 'round';
+        targetCtx.lineJoin = 'round';
+        targetCtx.globalAlpha = hlAlpha;
+        if (opts.ghost) targetCtx.setLineDash([6, 4]);
+        else if (opts.editing) targetCtx.setLineDash([8, 4]);
+        targetCtx.lineWidth = hlLineW;
+        targetCtx.beginPath();
+        targetCtx.moveTo(shape.points[0].x * w, shape.points[0].y * h);
+        for (let i = 1; i < shape.points.length; i++) {
+          targetCtx.lineTo(shape.points[i].x * w, shape.points[i].y * h);
+        }
+        targetCtx.stroke();
+        targetCtx.restore();
+
         badgeX = shape.points[0].x * w;
         badgeY = shape.points[0].y * h;
+      } else {
+        ctx.strokeStyle = shape.color || '#dc2626';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.globalAlpha = opts.ghost ? 0.32 : (opts.resolved ? 0.4 : 0.95);
+        if (opts.ghost) ctx.setLineDash([6, 4]);
+        else if (opts.editing) ctx.setLineDash([8, 4]);
+        ctx.lineWidth = (opts.selected || opts.editing) ? sw + 1.5 : sw;
+
+        if (shape.type === 'circle') {
+          const cx = ((shape.x1 + shape.x2) / 2) * w;
+          const cy = ((shape.y1 + shape.y2) / 2) * h;
+          const rx = Math.abs(shape.x2 - shape.x1) * w / 2;
+          const ry = Math.abs(shape.y2 - shape.y1) * h / 2;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, Math.max(4, rx), Math.max(4, ry), 0, 0, Math.PI * 2);
+          ctx.stroke();
+          badgeX = Math.min(shape.x1, shape.x2) * w;
+          badgeY = Math.min(shape.y1, shape.y2) * h;
+        } else if (shape.type === 'rect') {
+          const rx = Math.min(shape.x1, shape.x2) * w;
+          const ry = Math.min(shape.y1, shape.y2) * h;
+          const rw = Math.abs(shape.x2 - shape.x1) * w;
+          const rh = Math.abs(shape.y2 - shape.y1) * h;
+          ctx.beginPath();
+          ctx.rect(rx, ry, Math.max(4, rw), Math.max(4, rh));
+          ctx.stroke();
+          badgeX = rx;
+          badgeY = ry;
+        } else if (shape.type === 'line') {
+          const x1 = shape.x1 * w, y1 = shape.y1 * h, x2 = shape.x2 * w, y2 = shape.y2 * h;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          badgeX = x1;
+          badgeY = y1;
+        } else if (shape.type === 'text') {
+          const fontPx = getTextFontPx(shape.fontSizePt || 16, h);
+          const lines = String(shape.text || '').split('\n');
+          const lineH = fontPx * 1.25;
+          const tx = shape.x * w;
+          const ty = shape.y * h;
+          ctx.font = `${shape.bold ? 'bold ' : ''}${fontPx.toFixed(1)}px 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif`;
+          ctx.fillStyle = shape.color || '#dc2626';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          lines.forEach((line, idx) => {
+            ctx.fillText(line, tx, ty + idx * lineH);
+          });
+          badgeX = tx;
+          badgeY = Math.max(14, ty - 8);
+        } else if (Array.isArray(shape.points) && shape.points.length > 0) {
+          ctx.beginPath();
+          ctx.moveTo(shape.points[0].x * w, shape.points[0].y * h);
+          for (let i = 1; i < shape.points.length; i++) {
+            ctx.lineTo(shape.points[i].x * w, shape.points[i].y * h);
+          }
+          ctx.stroke();
+          badgeX = shape.points[0].x * w;
+          badgeY = shape.points[0].y * h;
+        }
       }
 
       if (badgeLabel) {
@@ -11767,13 +12084,20 @@
 
     function redrawAnnotations() {
       const canvas = document.getElementById('drawCanvas');
+      const hlCanvas = document.getElementById('highlightCanvas');
       const ctx = canvas.getContext('2d');
-      const dpr = window.devicePixelRatio || 1;
+      const hlCtx = hlCanvas ? hlCanvas.getContext('2d') : null;
       const w = state.displayW;
       const h = state.displayH;
+      const scaleX = w > 0 ? (canvas.width / w) : Math.min(window.devicePixelRatio || 1, 2);
+      const scaleY = h > 0 ? (canvas.height / h) : Math.min(window.devicePixelRatio || 1, 2);
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
       ctx.clearRect(0, 0, w, h);
+      if (hlCtx) {
+        hlCtx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+        hlCtx.clearRect(0, 0, w, h);
+      }
 
       if (!state.activeFile) return;
 
@@ -11782,7 +12106,7 @@
           a.version === state.activeFile.version - 1 && a.page_num === state.pageNum
         );
         prevAnnos.forEach(a => {
-          drawSingleShape(ctx, w, h, a.shape, `v${a.version}`, { ghost: true });
+          drawSingleShape(ctx, w, h, a.shape, `v${a.version}`, { ghost: true, hlCtx });
         });
       }
 
@@ -11792,15 +12116,16 @@
         if (a.anno_id === state.editingAnnoId) return; // ซ่อนตัวเดิมชั่วคราวขณะกำลังแก้ไข
         drawSingleShape(ctx, w, h, a.shape, String(idx + 1), {
           resolved: a.resolved,
-          selected: a.anno_id === state.selectedAnnoId
+          selected: a.anno_id === state.selectedAnnoId,
+          hlCtx
         });
       });
 
       if (state.pendingShape) {
         const badge = state.editingAnnoId ? String(state.editingAnnoNum || '✎') : '...';
-        drawSingleShape(ctx, w, h, state.pendingShape, badge, { editing: Boolean(state.editingAnnoId) });
+        drawSingleShape(ctx, w, h, state.pendingShape, badge, { editing: Boolean(state.editingAnnoId), hlCtx });
       }
-      if (state.draftShape) drawSingleShape(ctx, w, h, state.draftShape, '');
+      if (state.draftShape) drawSingleShape(ctx, w, h, state.draftShape, '', { hlCtx });
       if (state.measureLine) drawMeasureOverlay(ctx, w, h);
     }
 
