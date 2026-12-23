@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>DraftReview — ระบบตรวจร่างหนังสือ PDF</title>
+  <title>DraftReview — ระบบตรวจร่างหนังสือ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e57200'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Sarabun,Arial,sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3EDR%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -5294,6 +5295,134 @@
       }
     }
 
+    /* ================= UI FONT SCALE CONTROL (50% - 200%) ================= */
+    .ui-zoom-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .ui-zoom-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      padding: 2px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+    }
+
+    .ui-z-btn {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      justify-content: center;
+    }
+
+    .ui-z-btn:hover:not(:disabled) {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .ui-z-pct {
+      min-width: 48px;
+      height: 24px;
+      padding: 0 5px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .ui-z-pct:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .ui-zoom-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 120;
+      min-width: 174px;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+    }
+
+    .ui-z-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 2px 6px;
+    }
+
+    .ui-z-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .ui-z-preset {
+      padding: 5px 4px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+    }
+
+    .ui-z-preset:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .ui-z-preset.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .ui-z-reset {
+      width: 100%;
+      justify-content: center;
+      margin-top: 6px;
+      font-size: 11.5px;
+      padding: 4px 8px;
+    }
+
+    html.is-mobile-ui .ui-zoom-wrap {
+      display: none !important;
+    }
+
+    /* ขยายเฉพาะส่วน UI ของระบบ โดยไม่กระทบขนาดซูมและพิกัดวาดบนหน้า PDF */
+    html[data-ui-scaled="1"] .topbar,
+    html[data-ui-scaled="1"] #dashboardView,
+    html[data-ui-scaled="1"] .review-header,
+    html[data-ui-scaled="1"] .file-switcher-bar,
+    html[data-ui-scaled="1"] .pdf-toolbar,
+    html[data-ui-scaled="1"] .measure-bar,
+    html[data-ui-scaled="1"] .comments-panel,
+    html[data-ui-scaled="1"] .thumb-sidebar,
+    html[data-ui-scaled="1"] .modal-box,
+    html[data-ui-scaled="1"] .app-dialog-box,
+    html[data-ui-scaled="1"] .notif-popover {
+      zoom: var(--ui-scale, 1);
+    }
+
     /* ================= CLEAN ANNOTATED PAGE PRINT ================= */
     .print-stage {
       display: none;
@@ -5364,6 +5493,11 @@
     try {
       if (localStorage.getItem('draftreview_theme') === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      var _savedScale = Number(localStorage.getItem('draftreview_ui_scale_v1') || 100);
+      if ([50, 75, 100, 125, 150, 200].indexOf(_savedScale) !== -1) {
+        document.documentElement.style.setProperty('--ui-scale', String(_savedScale / 100));
+        if (_savedScale !== 100) document.documentElement.setAttribute('data-ui-scaled', '1');
       }
       var _ua = navigator.userAgent || '';
       var _isMobUa = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(_ua);
@@ -5523,6 +5657,28 @@
         <span id="navUserName" style="font-size:14px; font-weight:600;"></span>
         <button id="btnAdminUsers" class="btn-sm hidden" onclick="openUsersModal()">จัดการผู้ใช้</button>
         <button class="btn-sm" onclick="openChangePassModal()">เปลี่ยนรหัสผ่าน</button>
+        <div class="ui-zoom-wrap" id="uiZoomWrap" onclick="event.stopPropagation()">
+          <div class="ui-zoom-pill" title="ปรับขนาดฟอนต์ระบบ (ไม่กระทบการซูมหน้าเอกสาร)">
+            <button type="button" class="ui-z-btn" id="btnUiZoomOut" onclick="stepUiScale(-1)" title="ลดขนาดฟอนต์ระบบ">−</button>
+            <button type="button" class="ui-z-pct" id="btnUiZoomPct" onclick="toggleUiZoomMenu(event)" title="เลือกขนาดฟอนต์ระบบ">
+              <span id="uiZoomPctLabel">100%</span>
+              <span style="font-size:10px; opacity:0.65;">▾</span>
+            </button>
+            <button type="button" class="ui-z-btn" id="btnUiZoomIn" onclick="stepUiScale(1)" title="เพิ่มขนาดฟอนต์ระบบ">+</button>
+          </div>
+          <div id="uiZoomMenu" class="ui-zoom-menu glass hidden">
+            <div class="ui-z-title">ขนาดฟอนต์ระบบ</div>
+            <div class="ui-z-grid" id="uiZoomGrid">
+              <button type="button" class="ui-z-preset" data-uiscale="50" onclick="setUiScale(50)">50%</button>
+              <button type="button" class="ui-z-preset" data-uiscale="75" onclick="setUiScale(75)">75%</button>
+              <button type="button" class="ui-z-preset active" data-uiscale="100" onclick="setUiScale(100)">100%</button>
+              <button type="button" class="ui-z-preset" data-uiscale="125" onclick="setUiScale(125)">125%</button>
+              <button type="button" class="ui-z-preset" data-uiscale="150" onclick="setUiScale(150)">150%</button>
+              <button type="button" class="ui-z-preset" data-uiscale="200" onclick="setUiScale(200)">200%</button>
+            </div>
+            <button type="button" class="btn-sm ui-z-reset" onclick="setUiScale(100)">รีเซ็ต 100%</button>
+          </div>
+        </div>
         <button class="btn-sm" onclick="toggleTheme()" id="btnTheme">โหมดมืด</button>
         <button class="btn-sm" onclick="handleLogout()">ออกจากระบบ</button>
         <button type="button" id="mobUserMenuBtn" class="btn-sm mob-only mob-user-btn" onclick="toggleMobUserMenu(event)">
@@ -5550,6 +5706,14 @@
         <svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <span id="mobThemeLabel">เปลี่ยนเป็นโหมดมืด</span>
       </button>
+      <div class="mob-zoom-row" style="margin:4px 4px 2px;">
+        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">ขนาดตัวอักษร</span>
+        <div style="display:inline-flex; align-items:center; gap:4px; margin-left:auto;">
+          <button type="button" class="btn-sm" id="mobUiZoomOut" onclick="stepUiScale(-1)">−</button>
+          <span id="mobUiZoomLabel" style="font-size:12px; font-weight:700; min-width:38px; text-align:center;">100%</span>
+          <button type="button" class="btn-sm" id="mobUiZoomIn" onclick="stepUiScale(1)">+</button>
+        </div>
+      </div>
       <div class="mob-menu-sep"></div>
       <button type="button" class="mob-menu-item danger" onclick="closeMobPopovers(); handleLogout()">
         <svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -5932,47 +6096,39 @@
 
               <!-- รายการเครื่องมือแบบจัดหมวดสไตล์ Adobe (กดแล้วเด้งตัวย่อย) -->
               <div class="ft-body" onclick="event.stopPropagation()">
-                <!-- หมวด 1: อ่าน & ควบคุม (เลือกข้อความ / มือเลื่อน) -->
-                <div class="ft-grp" id="ftGrpNav">
-                  <button type="button" class="ft-btn has-sub active" id="ftBtnNav" onclick="toggleFloatingFlyout('nav', event)"
-                    title="อ่าน & ควบคุม (เลือกข้อความ / มือเลื่อน)">
-                    <span class="ft-ico-slot" id="ftIcoNav">
-                      <svg viewBox="0 0 24 24"><path d="M5 3l14 9-6.2 1.6L10.2 20 5 3z" /></svg>
-                    </span>
-                    <span class="ft-label" id="ftLblNav">เลือก</span>
-                  </button>
-                  <div class="ft-flyout glass hidden" id="ftFlyNav">
-                    <div class="ft-fly-title">อ่าน &amp; ควบคุม</div>
-                    <button type="button" class="ft-sub-item tool-btn active" data-tool="select" onclick="pickGroupedTool('select')">
-                      <svg viewBox="0 0 24 24"><path d="M5 3l14 9-6.2 1.6L10.2 20 5 3z" /></svg>
-                      <span>เมาส์เลือกข้อความ</span>
-                    </button>
-                    <button type="button" class="ft-sub-item tool-btn" data-tool="pan" onclick="pickGroupedTool('pan')">
-                      <svg viewBox="0 0 24 24">
-                        <path d="M18 11V6a2 2 0 0 0-4 0v4" />
-                        <path d="M14 10V4a2 2 0 0 0-4 0v6" />
-                        <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
-                        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-                      </svg>
-                      <span>มือเลื่อน / จับย้ายจุด</span>
-                    </button>
-                  </div>
-                </div>
+                <!-- ปุ่ม 1: เมาส์ (เลือกข้อความ + คลิก/ลากย้าย/ปรับขนาดจุดแก้ได้ทันที) -->
+                <button type="button" class="ft-btn tool-btn active" id="ftBtnSelect" data-tool="select" onclick="pickGroupedTool('select')"
+                  title="เมาส์ (ลากคลุมคัดลอกข้อความ หรือคลิกลากขยับ/ปรับขนาดจุดที่มาร์กไว้ได้เลย)">
+                  <svg viewBox="0 0 24 24"><path d="M5 3l14 9-6.2 1.6L10.2 20 5 3z" /></svg>
+                  <span class="ft-label">เมาส์</span>
+                </button>
 
-                <!-- หมวด 2: ขีดเขียน & เน้น (ปากกา / ไฮไลต์) -->
+                <!-- ปุ่ม 2: เลื่อน (ลากเลื่อนหน้าเอกสาร / คลิกจับย้ายจุด) -->
+                <button type="button" class="ft-btn tool-btn" id="ftBtnPan" data-tool="pan" onclick="pickGroupedTool('pan')"
+                  title="เลื่อนหน้าเอกสาร">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M18 11V6a2 2 0 0 0-4 0v4" />
+                    <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+                    <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                    <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                  </svg>
+                  <span class="ft-label">เลื่อน</span>
+                </button>
+
+                <!-- หมวด 3: ขีดเขียน & เน้น (ปากกา / ไฮไลต์) -->
                 <div class="ft-grp" id="ftGrpDraw">
                   <button type="button" class="ft-btn has-sub" id="ftBtnDraw" onclick="toggleFloatingFlyout('draw', event)"
-                    title="ขีดเขียน & เน้น (ปากกา / ไฮไลต์)">
+                    title="ปากกา / ไฮไลต์">
                     <span class="ft-ico-slot" id="ftIcoDraw">
                       <svg viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
                     </span>
                     <span class="ft-label" id="ftLblDraw">ปากกา</span>
                   </button>
                   <div class="ft-flyout glass hidden" id="ftFlyDraw">
-                    <div class="ft-fly-title">ขีดเขียน &amp; เน้น</div>
+                    <div class="ft-fly-title">ปากกา &amp; ไฮไลต์</div>
                     <button type="button" class="ft-sub-item tool-btn" data-tool="freehand" onclick="pickGroupedTool('freehand')">
                       <svg viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
-                      <span>ปากกาเขียนอิสระ</span>
+                      <span>ปากกา</span>
                     </button>
                     <button type="button" class="ft-sub-item tool-btn" data-tool="highlight" onclick="pickGroupedTool('highlight')">
                       <svg viewBox="0 0 24 24">
@@ -6667,6 +6823,8 @@
   const DASH_CACHE_KEY = 'draftreview_dash_cache_v1';
   const CUSTOM_CATS_KEY = 'draftreview_custom_cats_v1';
   const SEEN_DOCS_KEY = 'draftreview_seen_docs_v1';
+  const UI_SCALE_KEY = 'draftreview_ui_scale_v1';
+  const UI_SCALE_LEVELS = [50, 75, 100, 125, 150, 200];
   const DRAW_TOOLS = ['circle', 'rect', 'freehand', 'line', 'highlight', 'text'];
   const MAX_FILE_BYTES = 12 * 1024 * 1024;
   const PT_PER_CM = 72 / 2.54;
@@ -7035,6 +7193,74 @@
     if (state.showRuler) renderRulers();
   }
 
+  // ================= UI FONT SCALE (50% - 200%) =================
+  let _currentUiScale = 100;
+
+  function applyUiScale(pct, silent = true) {
+    const val = UI_SCALE_LEVELS.includes(Number(pct)) ? Number(pct) : 100;
+    _currentUiScale = val;
+    document.documentElement.style.setProperty('--ui-scale', String(val / 100));
+    if (val === 100) {
+      document.documentElement.removeAttribute('data-ui-scaled');
+    } else {
+      document.documentElement.setAttribute('data-ui-scaled', '1');
+    }
+    safeStore.set(UI_SCALE_KEY, String(val));
+
+    const idx = UI_SCALE_LEVELS.indexOf(val);
+    const lbl = document.getElementById('uiZoomPctLabel');
+    if (lbl) lbl.textContent = val + '%';
+    const mobLbl = document.getElementById('mobUiZoomLabel');
+    if (mobLbl) mobLbl.textContent = val + '%';
+
+    ['btnUiZoomOut', 'mobUiZoomOut'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) b.disabled = idx <= 0;
+    });
+    ['btnUiZoomIn', 'mobUiZoomIn'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) b.disabled = idx >= UI_SCALE_LEVELS.length - 1;
+    });
+    document.querySelectorAll('#uiZoomGrid .ui-z-preset').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.uiscale) === val);
+    });
+    if (!silent) showToast(`ปรับขนาดฟอนต์ระบบเป็น ${val}% แล้ว`);
+  }
+
+  function initUiScale() {
+    const saved = Number(safeStore.get(UI_SCALE_KEY) || 100);
+    applyUiScale(saved, true);
+  }
+
+  function setUiScale(pct) {
+    closeUiZoomMenu();
+    applyUiScale(pct, false);
+  }
+
+  function stepUiScale(delta) {
+    const idx = UI_SCALE_LEVELS.indexOf(_currentUiScale);
+    const safeIdx = idx === -1 ? 2 : idx;
+    const nextIdx = Math.max(0, Math.min(UI_SCALE_LEVELS.length - 1, safeIdx + delta));
+    applyUiScale(UI_SCALE_LEVELS[nextIdx], false);
+  }
+
+  function closeUiZoomMenu() {
+    const m = document.getElementById('uiZoomMenu');
+    if (m) m.classList.add('hidden');
+  }
+
+  function toggleUiZoomMenu(e) {
+    if (e) e.stopPropagation();
+    closeNotifPopover();
+    closeMobPopovers();
+    const m = document.getElementById('uiZoomMenu');
+    if (m) m.classList.toggle('hidden');
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#uiZoomWrap')) closeUiZoomMenu();
+  });
+
   // ================= DISK CACHE (IndexedDB) =================
   const pdfDiskCache = {
     dbPromise: null,
@@ -7187,6 +7413,7 @@
   // ================= AUTH =================
   async function bootApp() {
     initTheme();
+    initUiScale();
     if (!state.token) {
       showLogin();
       hideBootSplash();
@@ -10848,6 +11075,234 @@
         const txt = window.getSelection ? String(window.getSelection().toString() || '').trim() : '';
         if (txt) showToast('คัดลอกข้อความจาก PDF แล้ว');
       });
+
+      let _selectEmptyTap = null;
+
+      pdfTextLayerEl.addEventListener('pointerdown', (e) => {
+        if (state.tool !== 'select' || state.movePendingMode) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+        const p = getNormPos(e);
+        const px = p.x * state.displayW;
+        const py = p.y * state.displayH;
+
+        const resTarget = getResizableTargetOnCanvas();
+        if (resTarget) {
+          const hitHandle = hitTestResizeHandle(px, py, resTarget.shape, state.displayW, state.displayH);
+          if (hitHandle) {
+            const box = getSelectionBoxRect(resTarget.shape, state.displayW, state.displayH);
+            if (box) {
+              e.preventDefault();
+              try { window.getSelection().removeAllRanges(); } catch (err) { }
+              pdfTextLayerEl.setPointerCapture(e.pointerId);
+              hideCanvasHoverTip();
+              pdfTextLayerEl.style.cursor = hitHandle.cursor;
+              state.resizeDrag = {
+                isEditing: resTarget.isEditing,
+                anno: resTarget.anno,
+                handleId: hitHandle.id,
+                cursor: hitHandle.cursor,
+                startNorm: p,
+                origShape: JSON.parse(JSON.stringify(resTarget.shape)),
+                origBounds: { nMinX: box.nMinX, nMinY: box.nMinY, nMaxX: box.nMaxX, nMaxY: box.nMaxY },
+                moved: false
+              };
+              return;
+            }
+          }
+        }
+
+        if (!state.editingAnnoId) {
+          const hit = findHitAnnotationAt(p);
+          if (hit) {
+            e.preventDefault();
+            try { window.getSelection().removeAllRanges(); } catch (err) { }
+            if (canEditAnnotation(hit)) {
+              pdfTextLayerEl.setPointerCapture(e.pointerId);
+              pdfTextLayerEl.style.cursor = 'move';
+              state.directDrag = {
+                anno: hit,
+                startClientX: e.clientX,
+                startClientY: e.clientY,
+                lastNorm: p,
+                origShape: JSON.parse(JSON.stringify(hit.shape)),
+                moved: false
+              };
+            } else {
+              selectAnnotation(hit.anno_id);
+            }
+            return;
+          }
+        }
+
+        _selectEmptyTap = { x: e.clientX, y: e.clientY, time: Date.now() };
+      });
+
+      pdfTextLayerEl.addEventListener('pointermove', (e) => {
+        if (state.tool !== 'select' || state.movePendingMode) return;
+        const p = getNormPos(e);
+
+        if (state.showRuler) {
+          state.cursorPos = p;
+          scheduleRulerCursorUpdate();
+        }
+
+        if (state.resizeDrag) {
+          e.preventDefault();
+          const rd = state.resizeDrag;
+          const ob = rd.origBounds;
+          const dx = p.x - rd.startNorm.x;
+          const dy = p.y - rd.startNorm.y;
+          const minSize = 0.015;
+          let nMinX = ob.nMinX, nMinY = ob.nMinY, nMaxX = ob.nMaxX, nMaxY = ob.nMaxY;
+          if (rd.handleId.includes('w')) nMinX = Math.min(ob.nMaxX - minSize, Math.max(0.002, ob.nMinX + dx));
+          if (rd.handleId.includes('e')) nMaxX = Math.max(ob.nMinX + minSize, Math.min(0.998, ob.nMaxX + dx));
+          if (rd.handleId.includes('n')) nMinY = Math.min(ob.nMaxY - minSize, Math.max(0.002, ob.nMinY + dy));
+          if (rd.handleId.includes('s')) nMaxY = Math.max(ob.nMinY + minSize, Math.min(0.998, ob.nMaxY + dy));
+
+          rd.moved = true;
+          const resized = mapResizedShape(rd.origShape, ob, { nMinX, nMinY, nMaxX, nMaxY });
+          if (rd.isEditing) state.pendingShape = resized;
+          else if (rd.anno) rd.anno.shape = resized;
+          pdfTextLayerEl.style.cursor = rd.cursor;
+          scheduleRedrawAnnotations();
+          return;
+        }
+
+        if (state.directDrag) {
+          e.preventDefault();
+          const dd = state.directDrag;
+          if (!dd.moved && Math.hypot(e.clientX - dd.startClientX, e.clientY - dd.startClientY) > 4) {
+            dd.moved = true;
+            hideCanvasHoverTip();
+            if (state.selectedAnnoId !== dd.anno.anno_id) {
+              state.selectedAnnoId = dd.anno.anno_id;
+              updateSelectedAnnoBar();
+            }
+          }
+          if (dd.moved) {
+            translateGroupShape(dd.anno.shape, p.x - dd.lastNorm.x, p.y - dd.lastNorm.y);
+            dd.lastNorm = p;
+            scheduleRedrawAnnotations();
+          }
+          return;
+        }
+
+        if (e.buttons === 0) {
+          const resTarget = getResizableTargetOnCanvas();
+          if (resTarget) {
+            const hitHd = hitTestResizeHandle(p.x * state.displayW, p.y * state.displayH, resTarget.shape, state.displayW, state.displayH);
+            if (hitHd) {
+              hideCanvasHoverTip();
+              pdfTextLayerEl.style.cursor = hitHd.cursor;
+              return;
+            }
+          }
+          const hov = !state.editingAnnoId ? findHitAnnotationAt(p) : null;
+          if (hov) {
+            pdfTextLayerEl.style.cursor = canEditAnnotation(hov) ? 'move' : 'pointer';
+            updateCanvasHoverTip(p);
+          } else {
+            pdfTextLayerEl.style.cursor = '';
+            hideCanvasHoverTip();
+          }
+        }
+      });
+
+      pdfTextLayerEl.addEventListener('pointerleave', () => {
+        hideCanvasHoverTip();
+        if (!state.resizeDrag && !state.directDrag) pdfTextLayerEl.style.cursor = '';
+      });
+
+      pdfTextLayerEl.addEventListener('pointerup', (e) => {
+        if (state.resizeDrag) {
+          const rd = state.resizeDrag;
+          state.resizeDrag = null;
+          pdfTextLayerEl.style.cursor = '';
+          if (rd.moved) {
+            if (rd.isEditing) {
+              roundGroupCoords(state.pendingShape);
+              state.editUndoStack.push(rd.origShape);
+              if (state.editUndoStack.length > 30) state.editUndoStack.shift();
+              redrawAnnotations();
+            } else if (rd.anno) {
+              roundGroupCoords(rd.anno.shape);
+              redrawAnnotations();
+              pushUndoEntry({ type: 'resize', annoId: rd.anno.anno_id, prevShape: rd.origShape });
+              showToast('ปรับขนาดแล้ว (Ctrl+Z ย้อนกลับ)');
+              const resizedAnno = rd.anno;
+              const savedShape = JSON.parse(JSON.stringify(resizedAnno.shape));
+              enqueueAnnoOp(async () => {
+                const finalId = _tempToRealAnnoId[resizedAnno.anno_id] || resizedAnno.anno_id;
+                if (String(finalId).startsWith('TMP_')) return;
+                try {
+                  const res = await callGas('apiUpdateAnnotation', state.token, {
+                    anno_id: finalId,
+                    tool_type: resizedAnno.tool_type || 'group',
+                    shape: savedShape,
+                    comment_text: resizedAnno.comment_text || ''
+                  });
+                  if (!res.ok) showToast(res.error || 'บันทึกขนาดไม่สำเร็จ');
+                } catch (err) { showToast(err.message); }
+              });
+            }
+          }
+          return;
+        }
+
+        if (state.directDrag) {
+          const dd = state.directDrag;
+          state.directDrag = null;
+          pdfTextLayerEl.style.cursor = '';
+          if (dd.moved) {
+            roundGroupCoords(dd.anno.shape);
+            redrawAnnotations();
+            pushUndoEntry({ type: 'move', annoId: dd.anno.anno_id, prevShape: dd.origShape });
+            showToast('ย้ายตำแหน่งแล้ว (Ctrl+Z ย้อนกลับ)');
+            const movedAnno = dd.anno;
+            const savedShape = JSON.parse(JSON.stringify(movedAnno.shape));
+            enqueueAnnoOp(async () => {
+              const finalId = _tempToRealAnnoId[movedAnno.anno_id] || movedAnno.anno_id;
+              if (String(finalId).startsWith('TMP_')) return;
+              try {
+                const res = await callGas('apiUpdateAnnotation', state.token, {
+                  anno_id: finalId,
+                  tool_type: movedAnno.tool_type || 'group',
+                  shape: savedShape,
+                  comment_text: movedAnno.comment_text || ''
+                });
+                if (!res.ok) showToast(res.error || 'บันทึกตำแหน่งไม่สำเร็จ');
+              } catch (err) { showToast(err.message); }
+            });
+          } else {
+            selectAnnotation(dd.anno.anno_id);
+          }
+          return;
+        }
+
+        if (_selectEmptyTap) {
+          const tap = _selectEmptyTap;
+          _selectEmptyTap = null;
+          const dist = Math.hypot(e.clientX - tap.x, e.clientY - tap.y);
+          const selTxt = window.getSelection ? String(window.getSelection().toString() || '').trim() : '';
+          if (dist < 5 && !selTxt && state.selectedAnnoId && !state.editingAnnoId) {
+            clearSelectedAnnotation();
+          }
+        }
+      });
+
+      pdfTextLayerEl.addEventListener('pointercancel', () => {
+        if (state.resizeDrag) {
+          const rd = state.resizeDrag;
+          state.resizeDrag = null;
+          if (rd.isEditing) state.pendingShape = rd.origShape;
+          else if (rd.anno) rd.anno.shape = rd.origShape;
+          redrawAnnotations();
+        }
+        state.directDrag = null;
+        _selectEmptyTap = null;
+        pdfTextLayerEl.style.cursor = '';
+      });
     }
 
     function setTool(tool) {
@@ -10857,10 +11312,6 @@
       }
       const prevTool = state.tool;
       if (tool !== 'text') cancelInlineText();
-      if (tool === 'select') {
-        clearSelectedAnnotation();
-        if (state.activeImage) showToast('ไฟล์รูปภาพไม่มีชั้นข้อความให้คัดลอก');
-      }
       if (!DRAW_TOOLS.includes(tool)) state.customCatInputOpen = false;
       state.tool = tool;
       state.movePendingMode = false;
@@ -11516,7 +11967,7 @@
     function updateCanvasHoverTip(normPos) {
       const tip = document.getElementById('canvasHoverTip');
       if (!tip) return;
-      if (state.tool !== 'pan' || state.editingAnnoId || state.isDrawing) {
+      if ((state.tool !== 'pan' && state.tool !== 'select') || state.editingAnnoId || state.isDrawing) {
         tip.classList.add('hidden');
         return;
       }
@@ -11775,7 +12226,7 @@
       if (state.editingAnnoId && state.pendingShape && state.pendingShape.shapes && state.pendingShape.shapes.length > 0) {
         return { isEditing: true, shape: state.pendingShape, anno: null };
       }
-      if (state.tool === 'pan') {
+      if (state.tool === 'pan' || state.tool === 'select') {
         const sel = getSelectedEditableAnnoOnPage();
         if (sel && sel.shape) {
           return { isEditing: false, shape: sel.shape, anno: sel };
@@ -14032,14 +14483,12 @@
     }
 
     // ================= FLOATING ADOBE-STYLE GROUPED TOOLBAR =================
-    const _ftLastInGroup = { nav: 'select', draw: 'freehand', shape: 'circle' };
+    const _ftLastInGroup = { draw: 'freehand', shape: 'circle' };
     const _ftGroupIcons = {
-      select: `<svg viewBox="0 0 24 24"><path d="M5 3l14 9-6.2 1.6L10.2 20 5 3z" /></svg>`,
-      pan: `<svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v4" /><path d="M14 10V4a2 2 0 0 0-4 0v6" /><path d="M10 10.5V6a2 2 0 0 0-4 0v8" /><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg>`,
       freehand: `<svg viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>`,
       highlight: `<svg viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></svg>`
     };
-    const _ftShortLabels = { select: 'เลือก', pan: 'เลื่อน', freehand: 'ปากกา', highlight: 'ไฮไลต์' };
+    const _ftShortLabels = { freehand: 'ปากกา', highlight: 'ไฮไลต์' };
 
     function closeFloatingFlyouts() {
       document.querySelectorAll('#floatingTools .ft-flyout').forEach(el => el.classList.add('hidden'));
@@ -14048,7 +14497,6 @@
     function toggleFloatingFlyout(groupKey, e) {
       if (e) e.stopPropagation();
       const map = {
-        nav: 'ftFlyNav',
         draw: 'ftFlyDraw',
         shape: 'ftFlyShape',
         measure: 'ftFlyMeasure',
@@ -14080,22 +14528,18 @@
 
     function syncFloatingToolGroups() {
       const t = state.tool || 'select';
-      if (t === 'select' || t === 'pan') _ftLastInGroup.nav = t;
-      else if (t === 'freehand' || t === 'highlight') _ftLastInGroup.draw = t;
+      if (t === 'freehand' || t === 'highlight') _ftLastInGroup.draw = t;
       else if (t === 'circle' || t === 'rect' || t === 'line') _ftLastInGroup.shape = t;
-
-      const navIco = document.getElementById('ftIcoNav');
-      const navLbl = document.getElementById('ftLblNav');
-      if (navIco) navIco.innerHTML = _ftGroupIcons[_ftLastInGroup.nav] || _ftGroupIcons.select;
-      if (navLbl) navLbl.textContent = _ftShortLabels[_ftLastInGroup.nav] || 'เลือก';
 
       const drawIco = document.getElementById('ftIcoDraw');
       const drawLbl = document.getElementById('ftLblDraw');
       if (drawIco) drawIco.innerHTML = _ftGroupIcons[_ftLastInGroup.draw] || _ftGroupIcons.freehand;
       if (drawLbl) drawLbl.textContent = _ftShortLabels[_ftLastInGroup.draw] || 'ปากกา';
 
-      const btnNav = document.getElementById('ftBtnNav');
-      if (btnNav) btnNav.classList.toggle('active', t === 'select' || t === 'pan');
+      const btnSel = document.getElementById('ftBtnSelect');
+      if (btnSel) btnSel.classList.toggle('active', t === 'select');
+      const btnPan = document.getElementById('ftBtnPan');
+      if (btnPan) btnPan.classList.toggle('active', t === 'pan');
       const btnDraw = document.getElementById('ftBtnDraw');
       if (btnDraw) btnDraw.classList.toggle('active', t === 'freehand' || t === 'highlight');
       const btnShape = document.getElementById('ftBtnShape');
