@@ -8359,7 +8359,8 @@
       const res = await callGas('apiGetDashboardData', state.token, wantArchived, Boolean(manualRefresh));
       if (!res.ok) {
         const msg = String(res.error || '');
-        if (isBoot || msg.includes('เข้าสู่ระบบ') || msg.includes('เซสชัน') || msg.includes('ระงับ')) {
+        const isAuthErr = msg.includes('เข้าสู่ระบบ') || msg.includes('เซสชัน') || msg.includes('ระงับ');
+        if (isAuthErr) {
           safeStore.remove(TOKEN_KEY);
           safeStore.remove(DASH_CACHE_KEY);
           pdfDiskCache.clearAll().catch(() => { });
@@ -8367,7 +8368,7 @@
           state.token = '';
           showLogin();
         } else {
-          showToast(msg);
+          showToast(msg || 'โหลดข้อมูลไม่สำเร็จ กรุณาลองรีเฟรชอีกครั้ง');
         }
         return;
       }
