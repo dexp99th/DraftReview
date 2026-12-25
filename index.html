@@ -2061,9 +2061,445 @@
       position: relative;
       flex: 1;
       min-height: 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+    }
+
+    /* ================= SIDE-BY-SIDE VERSION COMPARE & REVISION BUTTONS ================= */
+    .btn-revision {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(229, 114, 0, 0.45);
+      font-weight: 600;
+    }
+
+    .btn-revision:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-revision.is-urgent {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(229, 114, 0, 0.28);
+    }
+
+    .btn-revision.is-urgent:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .mob-card-icon-btn.is-revision {
+      color: var(--primary);
+      border-color: rgba(229, 114, 0, 0.45);
+      background: var(--primary-soft);
+    }
+
+    .compare-toggle-btn {
+      border-color: rgba(229, 114, 0, 0.42);
+      color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .compare-toggle-btn:hover,
+    .compare-toggle-btn.is-active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 10px rgba(229, 114, 0, 0.28);
+    }
+
+    .sf-compare-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(229, 114, 0, 0.35);
+      cursor: pointer;
+    }
+
+    .sf-compare-btn:hover,
+    .sf-compare-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sf-compare-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .stage-split-host {
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
+    }
+
+    .stage-split-host.is-comparing .compare-pane {
+      flex: 1 1 50%;
+    }
+
+    .stage-split-host.is-comparing .pdf-stage-shell {
+      flex: 1 1 50%;
+    }
+
+    .compare-pane {
+      flex: 1 1 50%;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 2px solid var(--primary);
+      background: var(--stage-bg);
+      overflow: hidden;
+    }
+
+    .compare-pane-head {
+      padding: 6px 10px;
+      background: var(--surface-solid);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .compare-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 160px;
+    }
+
+    .compare-tag-prev {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(100, 116, 139, 0.16);
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .compare-tag-cur {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #fff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .compare-ver-select {
+      width: auto !important;
+      max-width: 230px;
+      min-width: 110px;
+      padding: 3px 8px !important;
+      font-size: 12.5px !important;
+      font-weight: 600;
+      border-radius: 7px !important;
+      flex: 1 1 auto;
+    }
+
+    .compare-head-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .compare-page-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .compare-page-label {
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 38px;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .compare-mini-btn {
+      padding: 3px 7px !important;
+      font-size: 12px !important;
+      border-radius: 7px !important;
+    }
+
+    .compare-mini-btn.is-active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(229, 114, 0, 0.45);
+    }
+
+    .compare-toggle-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 2px 5px;
+      border-radius: 6px;
+    }
+
+    .compare-toggle-lbl input {
+      width: auto;
+      margin: 0;
+    }
+
+    .compare-active-banner {
+      padding: 6px 12px;
+      background: var(--surface-solid);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .compare-active-title {
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .compare-active-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .compare-annos-drawer {
+      max-height: 150px;
+      overflow-y: auto;
+      background: var(--panel-sub-bg);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .compare-annos-empty {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 10px 6px;
+    }
+
+    .compare-anno-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+
+    .compare-anno-row:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .compare-anno-row.is-highlighted {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(229, 114, 0, 0.22);
+    }
+
+    .compare-anno-row.is-resolved {
+      opacity: 0.65;
+    }
+
+    .compare-anno-num {
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .compare-anno-page {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .compare-anno-text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .compare-anno-author {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .compare-anno-done {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--success);
+      background: rgba(22, 163, 74, 0.14);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .compare-stage-wrap {
+      flex: 1;
+      overflow: auto;
+      background: var(--stage-bg);
+      padding: 18px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .compare-canvas-container {
+      flex-shrink: 0;
+    }
+
+    #comparePdfCanvas {
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    #compareHighlightCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      z-index: 2;
+    }
+
+    #compareDrawCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: auto;
+      cursor: default;
+      z-index: 3;
+    }
+
+    .compare-loading-note {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 768px) {
+      .stage-split-host.is-comparing {
+        flex-direction: column;
+      }
+
+      .stage-split-host.is-comparing .compare-pane {
+        flex: 0 0 46%;
+        border-right: none;
+        border-bottom: 2px solid var(--primary);
+      }
+
+      .stage-split-host.is-comparing .pdf-stage-shell {
+        flex: 1 1 54%;
+      }
+
+      .compare-stage-wrap {
+        padding: 8px;
+      }
+
+      .compare-active-hint {
+        display: none;
+      }
+    }
+
+    html.is-mobile-ui .stage-split-host.is-comparing {
+      flex-direction: column;
+    }
+
+    html.is-mobile-ui .stage-split-host.is-comparing .compare-pane {
+      flex: 0 0 46%;
+      border-right: none;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    html.is-mobile-ui .stage-split-host.is-comparing .pdf-stage-shell {
+      flex: 1 1 54%;
+    }
+
+    html.is-mobile-ui .compare-stage-wrap {
+      padding: 8px;
+    }
+
+    html.is-mobile-ui .compare-active-hint {
+      display: none;
     }
 
     .floating-tools {
@@ -5415,6 +5851,9 @@
     html[data-ui-scaled="1"] .file-switcher-bar,
     html[data-ui-scaled="1"] .pdf-toolbar,
     html[data-ui-scaled="1"] .measure-bar,
+    html[data-ui-scaled="1"] .compare-pane-head,
+    html[data-ui-scaled="1"] .compare-active-banner,
+    html[data-ui-scaled="1"] .compare-annos-drawer,
     html[data-ui-scaled="1"] .comments-panel,
     html[data-ui-scaled="1"] .thumb-sidebar,
     html[data-ui-scaled="1"] .modal-box,
@@ -5866,6 +6305,10 @@
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
           <span>แก้ไขรายละเอียดเรื่อง</span>
         </button>
+        <button type="button" id="mobMoreUploadDraft" class="mob-menu-item hidden" onclick="closeMobPopovers(); openUploadModal('draft')">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>อัปโหลดร่างแก้ไข (v ใหม่)</span>
+        </button>
         <button type="button" id="mobMoreArchiveDoc" class="mob-menu-item hidden" onclick="closeMobPopovers(); toggleCurrentDocArchive()">
           <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
           <span id="mobMoreArchiveLabel">เก็บเข้าคลัง</span>
@@ -5888,6 +6331,10 @@
         <button type="button" class="mob-menu-item" onclick="closeMobPopovers(); exportAnnotatedPage('print')">
           <svg class="ui-ico" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           <span>พิมพ์หน้านี้พร้อมรอยวง</span>
+        </button>
+        <button type="button" id="mobMoreComparePrev" class="mob-menu-item hidden" onclick="closeMobPopovers(); toggleCompareMode()">
+          <svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span id="mobMoreComparePrevLabel">เทียบดูร่างเดิมคู่กัน</span>
         </button>
         <button type="button" id="mobMoreOverlayPrev" class="mob-menu-item hidden" onclick="toggleMobOverlayPrev()">
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -5925,6 +6372,7 @@
           <button type="button" id="btnDocHistory" class="btn-sm" onclick="openDocHistoryModal()" title="ดูประวัติการดำเนินการเอกสารนี้"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><span>ประวัติ</span></button>
           <button type="button" id="btnToggleArchiveDoc" class="btn-sm hidden" onclick="toggleCurrentDocArchive()" title="เก็บเข้าคลังหรือนำออกจากคลัง"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span id="btnToggleArchiveDocTxt">เก็บเข้าคลัง</span></button>
           <button id="btnEditDocMeta" class="btn-sm hidden" onclick="openEditDocModal(state.currentDoc && state.currentDoc.doc_id)">แก้ไขเรื่อง</button>
+          <button type="button" id="btnUploadRevision" class="btn-sm btn-revision hidden" onclick="openUploadModal('draft')" title="อัปโหลดร่างหนังสือฉบับแก้ไขเป็นเวอร์ชันใหม่ (เก็บเวอร์ชันเดิมไว้เทียบดูได้)"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span id="btnUploadRevisionTxt">อัปร่างใหม่</span></button>
           <button class="btn-sm" onclick="copyCurrentDocLink()">คัดลอกลิงก์</button>
           <button id="btnStatusWait" class="btn-sm btn-primary hidden"
             onclick="changeDocStatus('รอตรวจ', this)">ส่งตรวจอีกครั้ง</button>
@@ -5970,6 +6418,10 @@
             </div>
 
             <div class="tool-cluster">
+              <button type="button" id="btnComparePrev" class="btn-sm compare-toggle-btn hidden" onclick="toggleCompareMode()" title="เปิดหน้าจอเทียบดูร่างเวอร์ชันเดิมคู่กับเวอร์ชันปัจจุบัน (พร้อมรอยวงเดิม)">
+                <svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                <span id="btnComparePrevTxt">เทียบกับร่างเดิม</span>
+              </button>
               <label id="overlayPrevWrap" class="hidden"
                 style="display:inline-flex; align-items:center; gap:5px; margin:0 6px 0 0; font-size:13px; cursor:pointer; color:var(--text);">
                 <input type="checkbox" id="chkOverlayPrev" onchange="redrawAnnotations()" style="width:auto;">
@@ -6046,7 +6498,58 @@
             <div class="cursor-readout" id="cursorReadout">กระดาษ: - | ชี้: -</div>
           </div>
 
-          <div class="pdf-stage-shell" id="pdfStageShell">
+          <div class="stage-split-host" id="stageSplitHost">
+            <!-- Left Split Pane: Previous / Reference Draft Version (Side-by-Side Compare) -->
+            <div id="comparePane" class="compare-pane hidden">
+              <div class="compare-pane-head">
+                <div class="compare-head-left">
+                  <span class="compare-tag-prev">ร่างเดิม</span>
+                  <select id="compareVersionSelect" class="compare-ver-select" onchange="changeCompareVersion(this.value)" title="เลือกเวอร์ชันร่างเดิมที่ต้องการเทียบดู"></select>
+                </div>
+                <div class="compare-head-controls">
+                  <div class="compare-page-nav">
+                    <button type="button" class="btn-sm compare-mini-btn" onclick="changeComparePage(-1)" title="หน้าก่อนหน้า (ร่างเดิม)">◀</button>
+                    <span id="comparePageLabel" class="compare-page-label">1 / 1</span>
+                    <button type="button" class="btn-sm compare-mini-btn" onclick="changeComparePage(1)" title="หน้าถัดไป (ร่างเดิม)">▶</button>
+                  </div>
+                  <label class="compare-toggle-lbl" title="แสดงหรือซ่อนรอยวงของร่างเวอร์ชันเดิม">
+                    <input type="checkbox" id="chkCompareShowAnnos" checked onchange="toggleCompareShowAnnos(this.checked)">
+                    <span>รอยวง</span>
+                  </label>
+                  <button type="button" id="btnCompareAnnosDrawer" class="btn-sm compare-mini-btn" onclick="toggleCompareAnnosList()" title="ดูรายการคำสั่งแก้ทั้งหมดของร่างเดิม">
+                    <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span id="compareAnnosBtnTxt">0 จุด</span>
+                  </button>
+                  <label class="compare-toggle-lbl" title="ซิงก์เลขหน้าและการเลื่อนหน้าจอพร้อมกัน">
+                    <input type="checkbox" id="chkCompareSync" checked onchange="toggleCompareSync(this.checked)">
+                    <span>เลื่อนพร้อมกัน</span>
+                  </label>
+                  <button type="button" class="btn-sm compare-mini-btn" onclick="switchToCompareFileAsMain()" title="สลับนำร่างเดิมนี้มาเปิดฝั่งหลัก">สลับฝั่ง</button>
+                  <button type="button" class="btn-sm compare-mini-btn" onclick="toggleCompareMode(false)" title="ปิดโหมดเทียบคู่">✕</button>
+                </div>
+              </div>
+              <div id="compareAnnosDrawer" class="compare-annos-drawer hidden"></div>
+              <div class="compare-stage-wrap" id="compareStageWrap">
+                <div id="compareLoadingNote" class="compare-loading-note hidden">
+                  <span class="btn-busy-spin"></span>
+                  <span>กำลังโหลดร่างเดิม...</span>
+                </div>
+                <div class="canvas-container compare-canvas-container" id="compareCanvasContainer">
+                  <canvas id="comparePdfCanvas"></canvas>
+                  <canvas id="compareHighlightCanvas"></canvas>
+                  <canvas id="compareDrawCanvas"></canvas>
+                  <div id="compareHoverTip" class="canvas-hover-tip hidden"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdf-stage-shell" id="pdfStageShell">
+              <!-- Active Version Label Banner (Shown only in Side-by-Side Compare Mode) -->
+              <div id="compareActiveBanner" class="compare-active-banner hidden">
+                <span class="compare-tag-cur">ร่างปัจจุบัน</span>
+                <span id="compareActiveTitle" class="compare-active-title"></span>
+                <span class="compare-active-hint">วาดรอยวง / คอมเมนต์ฝั่งนี้ได้ตามปกติ</span>
+              </div>
             <!-- แถบเครื่องมือลอยสไตล์ Adobe (ไอคอนลายเส้นโทนเดียว) -->
             <div class="floating-tools glass" id="floatingTools">
               <!-- ปุ่มไอคอนตอนพับเก็บ (แตะเพื่อกางออก / กดค้างเพื่อลากย้าย) -->
@@ -6421,6 +6924,7 @@
                 <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
             </div>
+            </div>
           </div>
         </div>
 
@@ -6450,6 +6954,10 @@
           <div class="mob-sheet-title">ดำเนินการสถานะเอกสาร</div>
           <div id="mobStatusSheetSub" class="mob-sheet-sub"></div>
           <div class="mob-status-actions">
+            <button type="button" id="mobActUploadDraft" class="btn-primary mob-status-big hidden" onclick="closeMobileDrawers(); openUploadModal('draft')">
+              <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span id="mobActUploadDraftTxt">อัปโหลดร่างแก้ไข (v ใหม่)</span>
+            </button>
             <button type="button" id="mobActWait" class="btn-primary mob-status-big hidden" onclick="closeMobileDrawers(); changeDocStatus('รอตรวจ', this)">
               <svg class="ui-ico" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
               <span>ส่งตรวจอีกครั้ง</span>
@@ -6931,7 +7439,23 @@
     renderPageJobId: 0,
     activePdfRenderTask: null,
     pdfDocPool: {},
-    lastSyncRev: ''
+    lastSyncRev: '',
+    compareMode: false,
+    compareFileId: '',
+    comparePdfDoc: null,
+    compareImage: null,
+    comparePageNum: 1,
+    compareTotalPages: 1,
+    compareDisplayW: 0,
+    compareDisplayH: 0,
+    compareShowAnnos: true,
+    compareSync: true,
+    compareAnnosDrawerOpen: false,
+    compareHighlightAnnoId: null,
+    compareSelectJobId: 0,
+    compareRenderJobId: 0,
+    activeCompareRenderTask: null,
+    compareThumbsWasOpen: null
   };
 
   // ================= GAS CALL WRAPPER (WITH AUTO-RETRY ON TRANSIENT NETWORK ERRORS) =================
@@ -7089,7 +7613,9 @@
     exitFocus: `<svg class="ui-ico" viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`,
     move: `<svg class="ui-ico" viewBox="0 0 24 24"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>`,
     archive: `<svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>`,
-    unarchive: `<svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><polyline points="9 15 12 12 15 15"/><line x1="12" y1="12" x2="12" y2="18"/></svg>`
+    unarchive: `<svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><polyline points="9 15 12 12 15 15"/><line x1="12" y1="12" x2="12" y2="18"/></svg>`,
+    upload: `<svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
+    compare: `<svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>`
   };
 
   const ANNO_CATEGORIES = [
@@ -7572,6 +8098,7 @@
     closeMobPopovers();
     if (typeof closeMobileDrawers === 'function') closeMobileDrawers();
     if (typeof setMobileMarkupMode === 'function') setMobileMarkupMode(false);
+    if (typeof closeCompareModeSilent === 'function') closeCompareModeSilent();
     if (typeof releasePdfDocPool === 'function') releasePdfDocPool();
     // คืนหน่วยความจำ RAM จากไฟล์ที่โหลดไว้ (ไฟล์ยังคงอยู่ใน IndexedDB ดิสก์แคช เปิดซ้ำได้เร็วเหมือนเดิม)
     state.fileCache = {};
@@ -7680,6 +8207,7 @@
         <td style="white-space:nowrap; font-size:13px;">${formatThaiDate(d.updated_at)}</td>
         <td style="white-space:nowrap;">
           <button class="btn-sm btn-primary" onclick="openDocument('${d.doc_id}')">เปิดตรวจ</button>
+          ${canManage && !state.viewingArchived ? `<button class="btn-sm ${d.status === 'ส่งกลับแก้ไข' ? 'btn-revision is-urgent' : 'btn-revision'}" onclick="openDocAndUploadRevision('${d.doc_id}')" title="อัปโหลดร่างฉบับแก้ไข (v${Number(d.current_version || 1) + 1}) โดยยังเก็บเวอร์ชันเดิมไว้ดูย้อนหลังได้">${UI_ICONS.upload}<span>อัปร่างใหม่</span></button>` : ''}
           <button class="btn-sm" onclick="copyLink('${d.doc_id}')">ลิงก์</button>
           ${canManage ? `<button class="btn-sm" onclick="openEditDocModal('${d.doc_id}')">แก้ไข</button>` : ''}
           ${showArchiveBtn ? `<button class="btn-sm" onclick="toggleArchiveDoc('${d.doc_id}', true)" title="ย้ายเอกสารที่ผ่านแล้วเข้าคลัง">เก็บคลัง</button>` : ''}
@@ -7784,6 +8312,7 @@
             <div class="mob-card-foot">
               <span>${formatThaiDate(d.updated_at)}</span>
               <div class="mob-card-actions" onclick="event.stopPropagation()">
+                ${canEdit && !state.viewingArchived ? `<button type="button" class="mob-card-icon-btn is-revision" onclick="openDocAndUploadRevision('${d.doc_id}')" title="อัปโหลดร่างฉบับแก้ไข (v${Number(d.current_version || 1) + 1})">${UI_ICONS.upload}<span>อัป v${Number(d.current_version || 1) + 1}</span></button>` : ''}
                 <button type="button" class="mob-card-icon-btn" onclick="copyLink('${d.doc_id}')" title="คัดลอกลิงก์">${UI_ICONS.link}<span>ลิงก์</span></button>
                 ${showArchiveBtn ? `<button type="button" class="mob-card-icon-btn" onclick="toggleArchiveDoc('${d.doc_id}', true)" title="เก็บเข้าคลัง">${UI_ICONS.archive}</button>` : ''}
                 ${showUnarchiveBtn ? `<button type="button" class="mob-card-icon-btn" onclick="toggleArchiveDoc('${d.doc_id}', false)" title="นำออกจากคลัง">${UI_ICONS.unarchive}</button>` : ''}
@@ -7825,6 +8354,14 @@
   }
   function copyCurrentDocLink() {
     if (state.currentDoc) copyLink(state.currentDoc.doc_id);
+  }
+
+  async function openDocAndUploadRevision(docId) {
+    if (!docId) return;
+    await openDocument(docId);
+    if (state.currentDoc && state.currentDoc.doc_id === docId && typeof openUploadModal === 'function') {
+      openUploadModal('draft');
+    }
   }
 
   function isWordFile(fileObj) {
@@ -8611,6 +9148,10 @@
         renderReviewHeader();
         renderFileTabs();
         if (typeof redrawAnnotations === 'function') redrawAnnotations();
+        if (typeof redrawCompareAnnotations === 'function' && state.compareMode) {
+          redrawCompareAnnotations();
+          if (typeof renderCompareAnnosDrawer === 'function') renderCompareAnnosDrawer();
+        }
         if (typeof renderCommentsList === 'function') renderCommentsList();
         if (typeof updateThumbnailStates === 'function') updateThumbnailStates();
         if (typeof updateSelectedAnnoBar === 'function') updateSelectedAnnoBar();
@@ -8982,6 +9523,7 @@
       }
 
       if (res.rev) state.lastSyncRev = String(res.rev);
+      if (typeof closeCompareModeSilent === 'function') closeCompareModeSilent();
       if (typeof releasePdfDocPool === 'function') releasePdfDocPool();
       state.currentDoc = res.document;
       state.currentFiles = res.files || [];
@@ -9051,6 +9593,23 @@
     document.getElementById('revReadOnlyBadge').classList.toggle('hidden', canInteract);
     const editMetaBtn = document.getElementById('btnEditDocMeta');
     if (editMetaBtn) editMetaBtn.classList.toggle('hidden', !(isOwner || isAdmin));
+    const revUpBtn = document.getElementById('btnUploadRevision');
+    const revUpTxt = document.getElementById('btnUploadRevisionTxt');
+    if (revUpBtn) {
+      revUpBtn.classList.toggle('hidden', !(isOwner || isAdmin));
+      const isReviseState = d.status === 'ส่งกลับแก้ไข';
+      revUpBtn.className = isReviseState ? 'btn-sm btn-primary' : 'btn-sm btn-revision';
+      if (!(isOwner || isAdmin)) revUpBtn.classList.add('hidden');
+      if (revUpTxt) {
+        revUpTxt.textContent = isReviseState ? `อัปร่างแก้ไข (v${Number(d.current_version || 1) + 1})` : 'อัปร่างใหม่';
+      }
+    }
+    const mobUpDraft = document.getElementById('mobMoreUploadDraft');
+    if (mobUpDraft) mobUpDraft.classList.toggle('hidden', !(isOwner || isAdmin));
+    const mobActUpDraft = document.getElementById('mobActUploadDraft');
+    const mobActUpDraftTxt = document.getElementById('mobActUploadDraftTxt');
+    if (mobActUpDraft) mobActUpDraft.classList.toggle('hidden', !(isOwner || isAdmin));
+    if (mobActUpDraftTxt) mobActUpDraftTxt.textContent = `อัปโหลดร่างแก้ไข (v${Number(d.current_version || 1) + 1})`;
     const showArchCtrl = (isOwner || isAdmin) && (Boolean(d.archived) || d.status === 'ผ่านแล้ว');
     const archBtn = document.getElementById('btnToggleArchiveDoc');
     const archTxt = document.getElementById('btnToggleArchiveDocTxt');
@@ -9516,7 +10075,10 @@
       </div>
       <div class="sf-body">
         ${drafts.length > 0 ? `
-          <div class="sf-group-label"><span>ร่างหนังสือ</span></div>
+          <div class="sf-group-label">
+            <span>ร่างหนังสือ${drafts.length > 1 ? ` (${drafts.length} เวอร์ชัน)` : ''}</span>
+            ${drafts.length >= 2 ? `<button type="button" class="sf-compare-btn ${state.compareMode ? 'active' : ''}" onclick="toggleCompareMode()" title="เปิดหน้าจอเทียบดูร่างเดิมคู่กับร่างปัจจุบัน">${UI_ICONS.compare}<span>${state.compareMode ? 'กำลังเทียบคู่' : 'เทียบคู่'}</span></button>` : ''}
+          </div>
           ${draftItemsHtml}
         ` : ''}
         ${attaches.length > 0 ? `
@@ -9681,13 +10243,21 @@
       try { state.activePdfRenderTask.cancel(); } catch (e) { }
       state.activePdfRenderTask = null;
     }
+    if (!keepFileId && state.activeCompareRenderTask) {
+      try { state.activeCompareRenderTask.cancel(); } catch (e) { }
+      state.activeCompareRenderTask = null;
+    }
     const pool = state.pdfDocPool || {};
     Object.keys(pool).forEach(fid => {
       if (keepFileId && fid === keepFileId) return;
+      if (keepFileId && state.compareMode && state.compareFileId && fid === state.compareFileId) return;
       try { if (pool[fid] && pool[fid].doc && typeof pool[fid].doc.destroy === 'function') pool[fid].doc.destroy(); } catch (e) { }
       delete pool[fid];
     });
-    if (!keepFileId) state.pdfDoc = null;
+    if (!keepFileId) {
+      state.pdfDoc = null;
+      state.comparePdfDoc = null;
+    }
   }
 
   function getOrPutPdfDocPool(fileId, doc) {
@@ -9697,9 +10267,11 @@
       const keys = Object.keys(pool);
       if (keys.length > 4) {
         keys.sort((a, b) => (pool[a].usedAt || 0) - (pool[b].usedAt || 0));
+        const activeId = state.activeFile ? state.activeFile.file_id : '';
+        const protectedCompareId = state.compareMode ? state.compareFileId : '';
         for (let i = 0; i < keys.length - 4; i++) {
           const victim = keys[i];
-          if (victim === fileId) continue;
+          if (victim === fileId || victim === activeId || victim === protectedCompareId) continue;
           try { if (pool[victim] && pool[victim].doc) pool[victim].doc.destroy(); } catch (e) { }
           delete pool[victim];
         }
@@ -9751,6 +10323,18 @@
     if (mobOv) mobOv.classList.toggle('hidden', !hasPrev);
     if (mobOvLbl && !hasPrev) mobOvLbl.textContent = 'ซ้อนรอยวงเวอร์ชันก่อน';
     if (!hasPrev) document.getElementById('chkOverlayPrev').checked = false;
+
+    const draftsForCompare = getSortedDrafts();
+    const canCompareNow = target.file_type === 'draft' && draftsForCompare.length >= 2;
+    if (state.compareMode) {
+      if (!canCompareNow) {
+        closeCompareModeSilent();
+      } else if (!state.compareFileId || state.compareFileId === target.file_id || !draftsForCompare.some(d => d.file_id === state.compareFileId)) {
+        const nextCompareId = pickDefaultCompareDraftId(target);
+        if (nextCompareId) loadCompareFile(nextCompareId);
+      }
+    }
+    syncCompareControlsUI();
 
     const nonPreviewEl = document.getElementById('nonPreviewFileCard');
     const stageGridEl = document.getElementById('stageGrid');
@@ -9956,6 +10540,13 @@
     drawGuides();
     redrawAnnotations();
     updateCursorReadout();
+    if (state.compareMode && state.compareFileId && (state.comparePdfDoc || state.compareImage)) {
+      if (state.compareSync) {
+        const syncedPage = Math.min(state.pageNum, Math.max(1, state.compareTotalPages || 1));
+        state.comparePageNum = syncedPage;
+      }
+      renderComparePage();
+    }
   }
 
   function applyMarginPreset(preset) {
@@ -10526,6 +11117,13 @@
     drawGuides();
     redrawAnnotations();
     updateCursorReadout();
+    if (state.compareMode && state.compareFileId && (state.comparePdfDoc || state.compareImage)) {
+      if (state.compareSync) {
+        const syncedPage = Math.min(state.pageNum, Math.max(1, state.compareTotalPages || 1));
+        state.comparePageNum = syncedPage;
+      }
+      renderComparePage();
+    }
   }
 
   async function getFitWidthScale() {
@@ -10791,7 +11389,7 @@
       : `อัปโหลดร่างหนังสือฉบับแก้ไข (v${state.currentDoc.current_version + 1})`;
     document.getElementById('uploadFileHint').textContent = isAttach
       ? 'กดปุ่มด้านบนเพื่อเลือกเพิ่มได้หลายครั้งจากคนละโฟลเดอร์ แล้วลากหรือกด ↑↓ เพื่อจัดลำดับก่อนอัปโหลดได้ทันที'
-      : 'ไฟล์จะถูกอัปเดตเป็นเวอร์ชันล่าสุดในลิงก์เดิม เอกสารแนบเดิมยังคงอยู่ครบ และสถานะจะเปลี่ยนกลับเป็น "รอตรวจ" อัตโนมัติ';
+      : `ไฟล์จะถูกอัปโหลดเป็นร่างฉบับใหม่ v${state.currentDoc.current_version + 1} ในเรื่องเดิม โดยยังเก็บร่างเดิม (v${state.currentDoc.current_version}) พร้อมรอยวงและเอกสารแนบเดิมไว้ครบ สามารถกด "เทียบกับร่างเดิม" เพื่อดูคู่กันได้ทันที และสถานะจะเปลี่ยนเป็น "รอตรวจ" อัตโนมัติ`;
     document.getElementById('uploadFileModal').classList.remove('hidden');
   }
 
@@ -10859,9 +11457,13 @@
         if (lastError) {
           showToast(`อัปโหลดสำเร็จ ${uploaded.length}/${total} ไฟล์ (พบข้อผิดพลาด: ${lastError})`);
         } else {
-          showToast(uploaded.length > 1
-            ? `อัปโหลดเอกสารแนบ ${uploaded.length} ไฟล์เรียบร้อยแล้ว`
-            : 'อัปโหลดไฟล์ใหม่เรียบร้อยแล้ว');
+          if (fileType === 'draft' && getSortedDrafts().length >= 2) {
+            showToast(`อัปโหลดร่าง v${state.currentDoc.current_version} แล้ว — กด "เทียบกับร่างเดิม" เพื่อเปิดดูคู่กับเวอร์ชันก่อนได้`);
+          } else {
+            showToast(uploaded.length > 1
+              ? `อัปโหลดเอกสารแนบ ${uploaded.length} ไฟล์เรียบร้อยแล้ว`
+              : 'อัปโหลดไฟล์ใหม่เรียบร้อยแล้ว');
+          }
         }
       } else if (lastError) {
         showToast(lastError);
@@ -11039,6 +11641,584 @@
       if (clickedBtn) clickedBtn.innerHTML = origHtml;
     }
   }
+
+  // ================= SIDE-BY-SIDE VERSION COMPARISON =================
+  function pickDefaultCompareDraftId(activeFile) {
+    const drafts = getSortedDrafts();
+    if (!activeFile || drafts.length < 2) return '';
+    const prev = drafts.find(d => d.version === activeFile.version - 1 && d.file_id !== activeFile.file_id);
+    if (prev) return prev.file_id;
+    const other = drafts.find(d => d.file_id !== activeFile.file_id);
+    return other ? other.file_id : '';
+  }
+
+  function syncCompareControlsUI() {
+    const drafts = getSortedDrafts();
+    const active = state.activeFile;
+    const canCompare = Boolean(active && active.file_type === 'draft' && drafts.length >= 2);
+    const isComparing = Boolean(state.compareMode && canCompare);
+
+    const btn = document.getElementById('btnComparePrev');
+    const btnTxt = document.getElementById('btnComparePrevTxt');
+    if (btn) {
+      btn.classList.toggle('hidden', !canCompare);
+      btn.classList.toggle('is-active', isComparing);
+    }
+    if (btnTxt) {
+      const defTarget = canCompare ? drafts.find(d => d.file_id === (state.compareFileId || pickDefaultCompareDraftId(active))) : null;
+      btnTxt.textContent = isComparing
+        ? 'ปิดเทียบคู่'
+        : (defTarget ? `เทียบกับ v${defTarget.version}` : 'เทียบกับร่างเดิม');
+    }
+
+    const mobBtn = document.getElementById('mobMoreComparePrev');
+    const mobLbl = document.getElementById('mobMoreComparePrevLabel');
+    if (mobBtn) mobBtn.classList.toggle('hidden', !canCompare);
+    if (mobLbl) mobLbl.textContent = isComparing ? 'ปิดเทียบดูร่างเดิมคู่กัน' : 'เทียบดูร่างเดิมคู่กัน';
+
+    const host = document.getElementById('stageSplitHost');
+    const pane = document.getElementById('comparePane');
+    const activeBanner = document.getElementById('compareActiveBanner');
+    const activeTitle = document.getElementById('compareActiveTitle');
+    if (host) host.classList.toggle('is-comparing', isComparing);
+    if (pane) pane.classList.toggle('hidden', !isComparing);
+    if (activeBanner) activeBanner.classList.toggle('hidden', !isComparing);
+    if (activeTitle && active) {
+      activeTitle.textContent = `v${active.version} — ${active.file_name}`;
+      activeTitle.title = active.file_name;
+    }
+
+    const sel = document.getElementById('compareVersionSelect');
+    if (sel && canCompare) {
+      const candidates = drafts.filter(d => d.file_id !== active.file_id);
+      sel.innerHTML = candidates.map(d => {
+        const totalAnnos = state.currentAnnotations.filter(a => a.file_id === d.file_id).length;
+        const unresolved = state.currentAnnotations.filter(a => a.file_id === d.file_id && !a.resolved).length;
+        const suffix = totalAnnos > 0
+          ? (unresolved > 0 ? ` (${unresolved}/${totalAnnos} จุดแก้)` : ` (${totalAnnos} จุดแก้)`)
+          : '';
+        return `<option value="${escapeHtml(d.file_id)}">v${d.version} — ${escapeHtml(d.file_name)}${suffix}</option>`;
+      }).join('');
+      if (state.compareFileId && candidates.some(d => d.file_id === state.compareFileId)) {
+        sel.value = state.compareFileId;
+      } else if (candidates[0]) {
+        sel.value = candidates[0].file_id;
+      }
+    }
+
+    const chkShow = document.getElementById('chkCompareShowAnnos');
+    if (chkShow) chkShow.checked = Boolean(state.compareShowAnnos);
+    const chkSync = document.getElementById('chkCompareSync');
+    if (chkSync) chkSync.checked = Boolean(state.compareSync);
+
+    const pLbl = document.getElementById('comparePageLabel');
+    if (pLbl) pLbl.textContent = `${state.comparePageNum || 1} / ${state.compareTotalPages || 1}`;
+
+    const cmpAnnos = state.compareFileId
+      ? state.currentAnnotations.filter(a => a.file_id === state.compareFileId)
+      : [];
+    const btnAnnos = document.getElementById('btnCompareAnnosDrawer');
+    const btnAnnosTxt = document.getElementById('compareAnnosBtnTxt');
+    if (btnAnnosTxt) btnAnnosTxt.textContent = `${cmpAnnos.length} จุด`;
+    if (btnAnnos) btnAnnos.classList.toggle('is-active', Boolean(state.compareAnnosDrawerOpen));
+    const drawer = document.getElementById('compareAnnosDrawer');
+    if (drawer) drawer.classList.toggle('hidden', !(isComparing && state.compareAnnosDrawerOpen));
+
+    const sfCompareBtn = document.querySelector('#sidebarFilesPanel .sf-compare-btn');
+    if (sfCompareBtn) {
+      sfCompareBtn.classList.toggle('active', isComparing);
+      const sp = sfCompareBtn.querySelector('span');
+      if (sp) sp.textContent = isComparing ? 'กำลังเทียบคู่' : 'เทียบคู่';
+    }
+  }
+
+  function closeCompareModeSilent() {
+    if (state.activeCompareRenderTask) {
+      try { state.activeCompareRenderTask.cancel(); } catch (e) { }
+      state.activeCompareRenderTask = null;
+    }
+    state.compareMode = false;
+    state.compareFileId = '';
+    state.comparePdfDoc = null;
+    state.compareImage = null;
+    state.comparePageNum = 1;
+    state.compareTotalPages = 1;
+    state.compareAnnosDrawerOpen = false;
+    state.compareHighlightAnnoId = null;
+    state.compareThumbsWasOpen = null;
+    const tip = document.getElementById('compareHoverTip');
+    if (tip) tip.classList.add('hidden');
+    syncCompareControlsUI();
+  }
+
+  async function toggleCompareMode(forceState) {
+    const drafts = getSortedDrafts();
+    const active = state.activeFile;
+    const canCompare = Boolean(active && active.file_type === 'draft' && drafts.length >= 2);
+    const next = typeof forceState === 'boolean' ? forceState : !state.compareMode;
+
+    if (next && !canCompare) {
+      showToast('ต้องมีร่างหนังสืออย่างน้อย 2 เวอร์ชันขึ้นไปจึงจะเทียบคู่ได้');
+      return;
+    }
+
+    if (!next) {
+      const restoreThumbs = state.compareThumbsWasOpen === true && !isCompactViewport() && !document.body.classList.contains('focus-mode');
+      closeCompareModeSilent();
+      if (restoreThumbs) {
+        const grid = document.getElementById('workspaceGrid');
+        if (grid) grid.classList.remove('thumbs-collapsed');
+        syncPanelButtons();
+      }
+      if (state.activeFile && !isWordFile(state.activeFile)) {
+        await fitWidth();
+      }
+      setTimeout(() => { if (typeof clampFloatingToolsPos === 'function') clampFloatingToolsPos(); }, 100);
+      return;
+    }
+
+    const grid = document.getElementById('workspaceGrid');
+    if (grid && !isCompactViewport() && window.innerWidth < 1600) {
+      state.compareThumbsWasOpen = !grid.classList.contains('thumbs-collapsed');
+      if (state.compareThumbsWasOpen) {
+        grid.classList.add('thumbs-collapsed');
+        syncPanelButtons();
+      }
+    } else {
+      state.compareThumbsWasOpen = null;
+    }
+
+    state.compareMode = true;
+    const targetId = (state.compareFileId && state.compareFileId !== active.file_id && drafts.some(d => d.file_id === state.compareFileId))
+      ? state.compareFileId
+      : pickDefaultCompareDraftId(active);
+    state.compareFileId = targetId;
+    syncCompareControlsUI();
+
+    if (state.activeFile && !isWordFile(state.activeFile)) {
+      await fitWidth();
+    }
+    if (targetId) {
+      await loadCompareFile(targetId);
+    }
+    setTimeout(() => { if (typeof clampFloatingToolsPos === 'function') clampFloatingToolsPos(); }, 100);
+  }
+
+  async function loadCompareFile(fileId) {
+    const target = state.currentFiles.find(f => f.file_id === fileId);
+    if (!target || !state.compareMode) return;
+    const myJob = ++state.compareSelectJobId;
+    state.compareFileId = fileId;
+    state.compareHighlightAnnoId = null;
+    const tip = document.getElementById('compareHoverTip');
+    if (tip) tip.classList.add('hidden');
+    syncCompareControlsUI();
+
+    const loadingEl = document.getElementById('compareLoadingNote');
+    let cached = state.fileCache[fileId];
+    if (!cached) {
+      cached = await pdfDiskCache.get(fileId);
+      if (state.compareSelectJobId !== myJob || !state.compareMode) return;
+      if (cached) state.fileCache[fileId] = cached;
+    }
+
+    if (!cached && loadingEl) loadingEl.classList.remove('hidden');
+    try {
+      if (!cached) {
+        const res = await callGas('apiGetFileBase64', state.token, fileId);
+        if (state.compareSelectJobId !== myJob || !state.compareMode) return;
+        if (!res || !res.ok) throw new Error((res && res.error) || 'โหลดไฟล์ร่างเดิมไม่สำเร็จ');
+        cached = decodeBase64ToRecord(fileId, res.mime_type, res.base64);
+        state.fileCache[fileId] = cached;
+        pdfDiskCache.put(cached);
+      }
+
+      if (String(cached.mime_type || '').startsWith('image/')) {
+        state.comparePdfDoc = null;
+        state.compareTotalPages = 1;
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = () => reject(new Error('แสดงรูปภาพร่างเดิมไม่สำเร็จ'));
+          img.src = `data:${cached.mime_type};base64,${cached.base64}`;
+        });
+        if (state.compareSelectJobId !== myJob || !state.compareMode) return;
+        state.compareImage = img;
+      } else {
+        state.compareImage = null;
+        let pooled = getOrPutPdfDocPool(fileId);
+        if (!pooled) {
+          const byteArr = cached.bytes instanceof Uint8Array ? cached.bytes : new Uint8Array(cached.bytes);
+          pooled = await pdfjsLib.getDocument({ data: byteArr.slice(0) }).promise;
+          if (state.compareSelectJobId !== myJob || !state.compareMode) {
+            try { pooled.destroy(); } catch (e) { }
+            return;
+          }
+          getOrPutPdfDocPool(fileId, pooled);
+        }
+        state.comparePdfDoc = pooled;
+        state.compareTotalPages = state.comparePdfDoc.numPages;
+      }
+
+      if (state.compareSelectJobId !== myJob || !state.compareMode) return;
+      state.comparePageNum = state.compareSync
+        ? Math.min(state.pageNum || 1, Math.max(1, state.compareTotalPages || 1))
+        : Math.min(state.comparePageNum || 1, Math.max(1, state.compareTotalPages || 1));
+
+      syncCompareControlsUI();
+      renderCompareAnnosDrawer();
+      await renderComparePage();
+    } catch (err) {
+      if (state.compareSelectJobId === myJob) {
+        showToast('โหลดร่างเดิมไม่สำเร็จ: ' + err.message);
+      }
+    } finally {
+      if (state.compareSelectJobId === myJob && loadingEl) {
+        loadingEl.classList.add('hidden');
+      }
+    }
+  }
+
+  function changeCompareVersion(fileId) {
+    if (!fileId || fileId === state.compareFileId) return;
+    loadCompareFile(fileId);
+  }
+
+  async function changeComparePage(delta) {
+    if (!state.compareMode) return;
+    const next = (state.comparePageNum || 1) + Number(delta || 0);
+    if (next < 1 || next > (state.compareTotalPages || 1)) return;
+    state.comparePageNum = next;
+    syncCompareControlsUI();
+    await renderComparePage();
+    const wrap = document.getElementById('compareStageWrap');
+    if (wrap) wrap.scrollTop = 0;
+  }
+
+  async function jumpCompareToPage(pageNum, highlightAnnoId) {
+    if (!state.compareMode) return;
+    const clamped = Math.max(1, Math.min(state.compareTotalPages || 1, Number(pageNum || 1)));
+    state.compareHighlightAnnoId = highlightAnnoId || null;
+    if (clamped !== state.comparePageNum) {
+      state.comparePageNum = clamped;
+      syncCompareControlsUI();
+      await renderComparePage();
+    } else {
+      redrawCompareAnnotations();
+    }
+    renderCompareAnnosDrawer();
+    if (highlightAnnoId) {
+      const targetAnno = state.currentAnnotations.find(a => a.anno_id === highlightAnnoId);
+      const cmpWrap = document.getElementById('compareStageWrap');
+      if (targetAnno && cmpWrap && typeof getShapeBounds === 'function') {
+        const b = getShapeBounds(targetAnno.shape, state.compareDisplayW, state.compareDisplayH);
+        if (b) {
+          cmpWrap.scrollTo({ top: Math.max(0, b.minY - 80), behavior: 'smooth' });
+        }
+      }
+      setTimeout(() => {
+        if (state.compareHighlightAnnoId === highlightAnnoId) {
+          state.compareHighlightAnnoId = null;
+          redrawCompareAnnotations();
+          renderCompareAnnosDrawer();
+        }
+      }, 2600);
+    }
+  }
+
+  function toggleCompareShowAnnos(checked) {
+    state.compareShowAnnos = Boolean(checked);
+    const tip = document.getElementById('compareHoverTip');
+    if (!state.compareShowAnnos && tip) tip.classList.add('hidden');
+    redrawCompareAnnotations();
+  }
+
+  function toggleCompareSync(checked) {
+    state.compareSync = Boolean(checked);
+    if (state.compareSync && state.compareMode) {
+      const targetPage = Math.min(state.pageNum || 1, Math.max(1, state.compareTotalPages || 1));
+      if (targetPage !== state.comparePageNum) {
+        state.comparePageNum = targetPage;
+        syncCompareControlsUI();
+        renderComparePage();
+      }
+    }
+  }
+
+  function toggleCompareAnnosList(forceState) {
+    state.compareAnnosDrawerOpen = typeof forceState === 'boolean' ? forceState : !state.compareAnnosDrawerOpen;
+    syncCompareControlsUI();
+    if (state.compareAnnosDrawerOpen) renderCompareAnnosDrawer();
+  }
+
+  function renderCompareAnnosDrawer() {
+    const drawer = document.getElementById('compareAnnosDrawer');
+    if (!drawer) return;
+    if (!state.compareMode || !state.compareFileId) {
+      drawer.innerHTML = '';
+      return;
+    }
+    const list = state.currentAnnotations.filter(a => a.file_id === state.compareFileId);
+    const cmpFile = state.currentFiles.find(f => f.file_id === state.compareFileId);
+    const vTxt = cmpFile ? `v${cmpFile.version}` : '';
+    if (list.length === 0) {
+      drawer.innerHTML = `<div class="compare-annos-empty">ไม่มีรอยวงหรือคำสั่งแก้ในร่าง ${escapeHtml(vTxt)}</div>`;
+      return;
+    }
+    drawer.innerHTML = list.map((a, idx) => {
+      const cat = catBadgeHtml(a.shape && a.shape.category);
+      const body = a.comment_text || summarizeAnnotationShapes(a);
+      const isHi = state.compareHighlightAnnoId === a.anno_id;
+      const isCurPage = a.page_num === state.comparePageNum;
+      return `
+        <div class="compare-anno-row ${a.resolved ? 'is-resolved' : ''} ${isHi ? 'is-highlighted' : ''} ${isCurPage ? 'is-cur-page' : ''}"
+          onclick="jumpCompareToPage(${a.page_num}, '${a.anno_id}')">
+          <span class="compare-anno-num" style="background:${escapeHtml((a.shape && a.shape.color) || '#dc2626')};">#${idx + 1}</span>
+          <span class="compare-anno-page">หน้า ${a.page_num}</span>
+          ${cat}
+          <span class="compare-anno-text" title="${escapeHtml(body)}">${escapeHtml(body)}</span>
+          <span class="compare-anno-author">${escapeHtml(a.author_name || '')}</span>
+          ${a.resolved ? `<span class="compare-anno-done">แก้แล้ว</span>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function renderComparePage() {
+    if (!state.compareMode || !state.compareFileId) return;
+    const myRender = ++state.compareRenderJobId;
+    if (state.activeCompareRenderTask) {
+      try { state.activeCompareRenderTask.cancel(); } catch (e) { }
+      state.activeCompareRenderTask = null;
+    }
+
+    const pdfCanvas = document.getElementById('comparePdfCanvas');
+    const hlCanvas = document.getElementById('compareHighlightCanvas');
+    const drawCanvas = document.getElementById('compareDrawCanvas');
+    if (!pdfCanvas || !drawCanvas) return;
+
+    const ctx = pdfCanvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let displayW = state.displayW || 600;
+    let displayH = state.displayH || 840;
+
+    if (state.comparePdfDoc) {
+      const safePage = Math.max(1, Math.min(state.compareTotalPages || 1, state.comparePageNum || 1));
+      state.comparePageNum = safePage;
+      const page = await state.comparePdfDoc.getPage(safePage);
+      if (state.compareRenderJobId !== myRender || !state.compareMode) return;
+      const baseVp = page.getViewport({ scale: 1.0 });
+      const cmpScale = state.pdfDoc
+        ? state.scale
+        : Math.max(0.3, Math.min(3.0, (state.displayW || 600) / Math.max(1, baseVp.width)));
+      const viewport = page.getViewport({ scale: cmpScale });
+      displayW = Math.floor(viewport.width);
+      displayH = Math.floor(viewport.height);
+
+      pdfCanvas.width = Math.floor(displayW * dpr);
+      pdfCanvas.height = Math.floor(displayH * dpr);
+      pdfCanvas.style.width = displayW + 'px';
+      pdfCanvas.style.height = displayH + 'px';
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const task = page.render({ canvasContext: ctx, viewport });
+      state.activeCompareRenderTask = task;
+      try {
+        await task.promise;
+      } catch (err) {
+        if (err && err.name === 'RenderingCancelledException') return;
+        throw err;
+      } finally {
+        if (state.activeCompareRenderTask === task) state.activeCompareRenderTask = null;
+      }
+      if (state.compareRenderJobId !== myRender || !state.compareMode) return;
+    } else if (state.compareImage) {
+      const natW = Math.max(1, state.compareImage.naturalWidth);
+      const natH = Math.max(1, state.compareImage.naturalHeight);
+      const cmpScale = (state.displayW || 600) / natW;
+      displayW = Math.floor(natW * cmpScale);
+      displayH = Math.floor(natH * cmpScale);
+
+      pdfCanvas.width = Math.floor(displayW * dpr);
+      pdfCanvas.height = Math.floor(displayH * dpr);
+      pdfCanvas.style.width = displayW + 'px';
+      pdfCanvas.style.height = displayH + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.drawImage(state.compareImage, 0, 0, displayW, displayH);
+    } else {
+      return;
+    }
+
+    if (state.compareRenderJobId !== myRender || !state.compareMode) return;
+    state.compareDisplayW = displayW;
+    state.compareDisplayH = displayH;
+
+    [hlCanvas, drawCanvas].filter(Boolean).forEach(c => {
+      c.width = pdfCanvas.width;
+      c.height = pdfCanvas.height;
+      c.style.width = displayW + 'px';
+      c.style.height = displayH + 'px';
+    });
+
+    const pLbl = document.getElementById('comparePageLabel');
+    if (pLbl) pLbl.textContent = `${state.comparePageNum} / ${state.compareTotalPages}`;
+    redrawCompareAnnotations();
+  }
+
+  function redrawCompareAnnotations() {
+    const canvas = document.getElementById('compareDrawCanvas');
+    const hlCanvas = document.getElementById('compareHighlightCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const hlCtx = hlCanvas ? hlCanvas.getContext('2d') : null;
+    const w = state.compareDisplayW;
+    const h = state.compareDisplayH;
+    if (!w || !h) return;
+
+    const scaleX = canvas.width / w;
+    const scaleY = canvas.height / h;
+    ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    if (hlCtx) {
+      hlCtx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+      hlCtx.clearRect(0, 0, w, h);
+    }
+
+    if (!state.compareMode || !state.compareShowAnnos || !state.compareFileId) return;
+
+    const fileAnnos = state.currentAnnotations.filter(a => a.file_id === state.compareFileId);
+    fileAnnos.forEach((a, idx) => {
+      if (a.page_num !== state.comparePageNum) return;
+      const isHi = state.compareHighlightAnnoId && a.anno_id === state.compareHighlightAnnoId;
+      drawSingleShape(ctx, w, h, a.shape, String(idx + 1), {
+        resolved: a.resolved,
+        selected: false,
+        editing: false,
+        hlCtx
+      });
+      if (isHi && typeof getShapeBounds === 'function') {
+        const b = getShapeBounds(a.shape, w, h);
+        if (b) {
+          ctx.save();
+          ctx.strokeStyle = '#e57200';
+          ctx.lineWidth = 3;
+          ctx.fillStyle = 'rgba(229, 114, 0, 0.14)';
+          const pad = 8;
+          const bx = Math.max(2, b.minX - pad);
+          const by = Math.max(2, b.minY - pad);
+          const bw = Math.min(w - bx - 2, (b.maxX - b.minX) + pad * 2);
+          const bh = Math.min(h - by - 2, (b.maxY - b.minY) + pad * 2);
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 8);
+          else ctx.rect(bx, by, bw, bh);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    });
+  }
+
+  async function switchToCompareFileAsMain() {
+    if (!state.compareMode || !state.compareFileId || !state.activeFile) return;
+    const oldMainId = state.activeFile.file_id;
+    const newMainId = state.compareFileId;
+    state.compareFileId = oldMainId;
+    await selectFile(newMainId);
+    if (state.compareMode && oldMainId && oldMainId !== newMainId) {
+      await loadCompareFile(oldMainId);
+    }
+  }
+
+  (function initComparePaneInteractions() {
+    const mainWrap = document.getElementById('pdfStageWrap');
+    const cmpWrap = document.getElementById('compareStageWrap');
+    const cmpDraw = document.getElementById('compareDrawCanvas');
+    const cmpTip = document.getElementById('compareHoverTip');
+
+    if (mainWrap && cmpWrap) {
+      let syncingFrom = '';
+      let unlockTimer = null;
+
+      function syncScroll(src, dst, tag) {
+        if (!state.compareMode || !state.compareSync) return;
+        if (syncingFrom && syncingFrom !== tag) return;
+        syncingFrom = tag;
+        clearTimeout(unlockTimer);
+
+        const srcMaxY = Math.max(1, src.scrollHeight - src.clientHeight);
+        const dstMaxY = Math.max(0, dst.scrollHeight - dst.clientHeight);
+        const srcMaxX = Math.max(1, src.scrollWidth - src.clientWidth);
+        const dstMaxX = Math.max(0, dst.scrollWidth - dst.clientWidth);
+        dst.scrollTop = (src.scrollTop / srcMaxY) * dstMaxY;
+        dst.scrollLeft = (src.scrollLeft / srcMaxX) * dstMaxX;
+
+        unlockTimer = setTimeout(() => { syncingFrom = ''; }, 50);
+      }
+
+      mainWrap.addEventListener('scroll', () => syncScroll(mainWrap, cmpWrap, 'main'), { passive: true });
+      cmpWrap.addEventListener('scroll', () => syncScroll(cmpWrap, mainWrap, 'cmp'), { passive: true });
+      cmpWrap.addEventListener('wheel', (e) => {
+        if (e.ctrlKey) {
+          e.preventDefault();
+          changeZoom(e.deltaY < 0 ? 0.15 : -0.15);
+        }
+      }, { passive: false });
+    }
+
+    if (cmpDraw && cmpTip) {
+      function showCompareTipAt(clientX, clientY) {
+        if (!state.compareMode || !state.compareShowAnnos || !state.compareFileId || typeof isPointHitSingleShape !== 'function') {
+          cmpTip.classList.add('hidden');
+          return;
+        }
+        const rect = cmpDraw.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const px = ((clientX - rect.left) / rect.width) * state.compareDisplayW;
+        const py = ((clientY - rect.top) / rect.height) * state.compareDisplayH;
+        const fileAnnos = state.currentAnnotations.filter(a => a.file_id === state.compareFileId);
+        let hit = null;
+        let hitNum = 0;
+        for (let i = fileAnnos.length - 1; i >= 0; i--) {
+          const a = fileAnnos[i];
+          if (a.page_num !== state.comparePageNum) continue;
+          if (isPointHitSingleShape(px, py, a.shape, state.compareDisplayW, state.compareDisplayH)) {
+            hit = a;
+            hitNum = i + 1;
+            break;
+          }
+        }
+        if (!hit) {
+          cmpTip.classList.add('hidden');
+          return;
+        }
+        const role = (hit.shape && hit.shape.author_role) || '';
+        const roleTxt = role ? `${roleShortLabel(role)} ` : '';
+        const cat = getCategoryInfo(hit.shape && hit.shape.category);
+        const body = hit.comment_text || summarizeAnnotationShapes(hit);
+        cmpTip.innerHTML = `
+          <div style="font-weight:700; margin-bottom:2px;">จุดที่ #${hitNum} • ${escapeHtml(roleTxt)}(${escapeHtml(hit.author_name)})${cat ? ` • ${cat.icon} ${cat.short}` : ''}${hit.resolved ? ' • ✓ แก้แล้ว' : ''}</div>
+          <div style="opacity:0.92;">${escapeHtml(body)}</div>
+        `;
+        const left = Math.min(Math.max(8, px + 14), Math.max(8, state.compareDisplayW - 280));
+        const top = Math.min(Math.max(8, py + 14), Math.max(8, state.compareDisplayH - 90));
+        cmpTip.style.left = left + 'px';
+        cmpTip.style.top = top + 'px';
+        cmpTip.classList.remove('hidden');
+      }
+
+      cmpDraw.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        showCompareTipAt(e.clientX, e.clientY);
+      });
+      cmpDraw.addEventListener('pointerdown', (e) => {
+        showCompareTipAt(e.clientX, e.clientY);
+      });
+      cmpDraw.addEventListener('pointerleave', () => {
+        cmpTip.classList.add('hidden');
+      });
+    }
+  })();
 
 </script>
   <script>
@@ -14471,7 +15651,7 @@
       }
       syncPanelButtons();
 
-      if (crossedCompact || crossedNarrow) {
+      if (crossedCompact || crossedNarrow || state.compareMode) {
         clearTimeout(_resizeFitTimer);
         _resizeFitTimer = setTimeout(() => {
           const hasPending = state.editingAnnoId || (state.pendingShape && state.pendingShape.shapes && state.pendingShape.shapes.length > 0);
