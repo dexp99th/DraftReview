@@ -6420,6 +6420,10 @@
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span>อัปโหลดร่างแก้ไข (v ใหม่)</span>
         </button>
+        <button type="button" id="mobMoreAddAttach" class="mob-menu-item hidden" onclick="closeMobPopovers(); openUploadModal('attachment')">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          <span>เพิ่มเอกสารแนบ</span>
+        </button>
         <button type="button" id="mobMoreArchiveDoc" class="mob-menu-item hidden" onclick="closeMobPopovers(); toggleCurrentDocArchive()">
           <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
           <span id="mobMoreArchiveLabel">เก็บเข้าคลัง</span>
@@ -6460,6 +6464,10 @@
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           <span id="mobMoreThemeLabel">สลับโหมดมืด/สว่าง</span>
         </button>
+        <button type="button" id="mobMoreDeleteDoc" class="mob-menu-item danger hidden" onclick="closeMobPopovers(); deleteDoc(state.currentDoc && state.currentDoc.doc_id)">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          <span>ลบเรื่องนี้</span>
+        </button>
       </div>
 
       <!-- Exit Mobile Fullscreen Pill -->
@@ -6484,6 +6492,7 @@
           <button type="button" id="btnToggleArchiveDoc" class="btn-sm hidden" onclick="toggleCurrentDocArchive()" title="เก็บเข้าคลังหรือนำออกจากคลัง"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span id="btnToggleArchiveDocTxt">เก็บเข้าคลัง</span></button>
           <button id="btnEditDocMeta" class="btn-sm hidden" onclick="openEditDocModal(state.currentDoc && state.currentDoc.doc_id)">แก้ไขเรื่อง</button>
           <button type="button" id="btnUploadRevision" class="btn-sm btn-revision hidden" onclick="openUploadModal('draft')" title="อัปโหลดร่างหนังสือฉบับแก้ไขเป็นเวอร์ชันใหม่ (เก็บเวอร์ชันเดิมไว้เทียบดูได้)"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span id="btnUploadRevisionTxt">อัปร่างใหม่</span></button>
+          <button type="button" id="btnAddAttachmentHead" class="btn-sm hidden" onclick="openUploadModal('attachment')" title="เพิ่มเอกสารแนบ / สิ่งที่ส่งมาด้วยเข้าเรื่องนี้"><svg class="ui-ico" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><span>แนบเพิ่ม</span></button>
           <button class="btn-sm" onclick="copyCurrentDocLink()">คัดลอกลิงก์</button>
           <button id="btnStatusWait" class="btn-sm btn-primary hidden"
             onclick="changeDocStatus('รอตรวจ', this)">ส่งตรวจอีกครั้ง</button>
@@ -7218,7 +7227,7 @@
 
   <!-- Modal: Edit Document Meta (Admin / Owner) -->
   <div id="editDocModal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width:480px;">
+    <div class="modal-box" style="max-width:520px;">
       <div class="modal-head">
         <h3>แก้ไขรายละเอียดเรื่อง</h3>
         <button class="btn-sm" onclick="closeModal('editDocModal')">✕</button>
@@ -7241,9 +7250,20 @@
           <label>เลือกผู้ช่วยผู้ตรวจร่วม (ไม่บังคับ — จะเพิ่มหรือไม่เพิ่มก็ได้)</label>
           <select id="editDocAssistant"></select>
         </div>
-        <div class="modal-actions">
-          <button type="button" onclick="closeModal('editDocModal')">ยกเลิก</button>
-          <button type="submit" class="btn-primary">บันทึกการแก้ไข</button>
+        <div class="form-group">
+          <label>เอกสารแนบ / สิ่งที่ส่งมาด้วย (PDF, รูปภาพ, Word .doc/.docx — เพิ่มไฟล์แนบใหม่ได้)</label>
+          <div id="editDocExistingAttachWrap" class="hidden" style="margin-bottom:8px;"></div>
+          <input type="file" id="editDocAttachFiles" accept=".pdf,image/*,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple class="hidden">
+          <button type="button" class="btn-sm attach-pick-btn"
+            onclick="document.getElementById('editDocAttachFiles').click()">+ เลือกเพิ่มเอกสารแนบ (PDF / รูป / Word)</button>
+          <div id="editDocAttachList" class="attach-queue-list hidden"></div>
+        </div>
+        <div class="modal-actions" style="justify-content:space-between; align-items:center;">
+          <button type="button" id="btnDeleteDocInEdit" class="btn-sm btn-danger hidden" onclick="deleteDoc(document.getElementById('editDocId').value)">ลบเรื่องนี้</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" onclick="closeModal('editDocModal')">ยกเลิก</button>
+            <button type="submit" class="btn-primary">บันทึกการแก้ไข</button>
+          </div>
         </div>
       </form>
     </div>
@@ -7543,6 +7563,7 @@
     annoModalCategory: '',
     createAttachQueue: [],
     uploadAttachQueue: [],
+    editAttachQueue: [],
     selectedCreateDraftFile: null,
     selectedUploadDraftFile: null,
     mobileDashTab: 'mine',
@@ -8364,7 +8385,7 @@
           ${canManage ? `<button class="btn-sm" onclick="openEditDocModal('${sid}')">แก้ไข</button>` : ''}
           ${showArchiveBtn ? `<button class="btn-sm" onclick="toggleArchiveDoc('${sid}', true)" title="ย้ายเอกสารที่ผ่านแล้วเข้าคลัง">เก็บคลัง</button>` : ''}
           ${showUnarchiveBtn ? `<button class="btn-sm" onclick="toggleArchiveDoc('${sid}', false)" title="นำออกจากคลังกลับไปหน้ารายการปัจจุบัน">นำออก</button>` : ''}
-          ${state.user.role === 'admin' ? `<button class="btn-sm btn-danger" onclick="deleteDoc('${sid}')">ลบ</button>` : ''}
+          ${canManage ? `<button class="btn-sm btn-danger" onclick="deleteDoc('${sid}')">ลบ</button>` : ''}
         </td>
       </tr>
     `;
@@ -8447,7 +8468,7 @@
     wrap.innerHTML = list.map(d => {
       const sid = safeIdAttr(d.doc_id);
       const canEdit = state.user.role === 'admin' || String(d.created_by) === me;
-      const canDel = state.user.role === 'admin';
+      const canDel = canEdit;
       const showArchiveBtn = canEdit && !state.viewingArchived && d.status === 'ผ่านแล้ว';
       const showUnarchiveBtn = canEdit && state.viewingArchived;
       return `
@@ -8870,6 +8891,50 @@
     }
   });
 
+  function renderEditDocExistingAttachments(docId) {
+    const wrap = document.getElementById('editDocExistingAttachWrap');
+    if (!wrap) return;
+    const isViewingThis = Boolean(state.currentDoc && state.currentDoc.doc_id === docId && Array.isArray(state.currentFiles));
+    if (!isViewingThis) {
+      wrap.classList.remove('hidden');
+      wrap.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:6px 10px; border-radius:8px; background:var(--panel-sub-bg); border:1px solid var(--border);">ไฟล์ที่เลือกด้านล่างจะถูกเพิ่มต่อท้ายเอกสารแนบเดิมของเรื่องนี้ (สามารถลบ/จัดลำดับไฟล์แนบเดิมได้ในหน้าเปิดตรวจ)</div>`;
+      return;
+    }
+    const attaches = typeof getSortedAttachments === 'function'
+      ? getSortedAttachments()
+      : (state.currentFiles || []).filter(f => f.file_type === 'attachment');
+    if (attaches.length === 0) {
+      wrap.classList.add('hidden');
+      wrap.innerHTML = '';
+      return;
+    }
+    wrap.classList.remove('hidden');
+    wrap.innerHTML = `
+      <div class="attach-queue-list" style="margin-top:0;">
+        <div class="attach-queue-head">
+          <span>เอกสารแนบเดิมในเรื่องนี้ (${attaches.length} ไฟล์)</span>
+        </div>
+        <div class="attach-queue-items">
+          ${attaches.map((f, i) => {
+            const fid = safeIdAttr(f.file_id);
+            return `
+              <div class="attach-queue-item">
+                <span class="attach-q-num">${i + 1}</span>
+                <div class="attach-q-info">
+                  <span class="attach-q-name" title="${escapeHtml(f.file_name)}">${escapeHtml(f.file_name)}</span>
+                </div>
+                <div class="attach-q-actions">
+                  <button type="button" class="attach-q-btn" onclick="renameAttachFile('${fid}')" title="แก้ชื่อไฟล์แนบ">${UI_ICONS.edit}</button>
+                  <button type="button" class="attach-q-btn danger" onclick="deleteAttachFile('${fid}')" title="ลบไฟล์แนบนี้">${UI_ICONS.trash}</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   async function openEditDocModal(docId) {
     if (!docId) return;
     const doc = (state.currentDoc && state.currentDoc.doc_id === docId)
@@ -8911,9 +8976,23 @@
       assistList.map(a => `<option value="${escapeHtml(a.username)}">${escapeHtml(a.display_name)}</option>`).join('');
     assistSel.value = doc.assistant_to || '';
 
+    state.editAttachQueue = [];
+    renderAttachQueue('editAttachQueue', 'editDocAttachList');
+    renderEditDocExistingAttachments(doc.doc_id);
+
+    const canDel = Boolean(state.user && (state.user.role === 'admin' || String(doc.created_by) === String(state.user.username)));
+    const delBtn = document.getElementById('btnDeleteDocInEdit');
+    if (delBtn) delBtn.classList.toggle('hidden', !canDel);
+
     document.getElementById('editDocModal').classList.remove('hidden');
     setTimeout(() => document.getElementById('editDocTitle').focus(), 40);
   }
+
+  document.getElementById('editDocAttachFiles').addEventListener('change', (e) => {
+    appendFilesToQueue('editAttachQueue', e.target.files);
+    e.target.value = '';
+    renderAttachQueue('editAttachQueue', 'editDocAttachList');
+  });
 
   document.getElementById('editDocForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -8924,6 +9003,7 @@
     const assistant_to = document.getElementById('editDocAssistant').value || '';
     if (!docId || !title) return;
 
+    const attachQueue = (state.editAttachQueue || []).slice();
     showLoading('กำลังบันทึกการแก้ไขรายละเอียดเรื่อง...');
     try {
       const res = await callGas('apiUpdateDocumentMeta', state.token, docId, { title, description, assigned_to, assistant_to });
@@ -8934,13 +9014,49 @@
         if (state.currentDoc && state.currentDoc.doc_id === docId) {
           Object.assign(state.currentDoc, upd);
           markDocNotifSeen(state.currentDoc);
-          renderReviewHeader();
         } else if (inList) {
           markDocNotifSeen(inList);
         }
+
+        let attOk = 0;
+        let attFail = 0;
+        for (let i = 0; i < attachQueue.length; i++) {
+          const rawF = attachQueue[i];
+          showLoading(`กำลังอัปโหลดเอกสารแนบเพิ่ม ${i + 1} / ${attachQueue.length} (${rawF.name})...`);
+          try {
+            const payload = await fileToPayload(rawF);
+            const upRes = await callGas('apiUploadNewVersion', state.token, docId, { ...payload, fileType: 'attachment' });
+            if (upRes && upRes.ok) {
+              attOk++;
+              if (state.currentDoc && state.currentDoc.doc_id === docId) {
+                if (upRes.file) state.currentFiles.push(upRes.file);
+                if (upRes.file && upRes.file.uploaded_at) state.currentDoc.updated_at = upRes.file.uploaded_at;
+                if (Array.isArray(upRes.history)) state.currentDoc.history = upRes.history;
+                markDocNotifSeen(state.currentDoc);
+              }
+            } else {
+              attFail++;
+            }
+          } catch (e2) {
+            attFail++;
+          }
+        }
+
+        state.editAttachQueue = [];
+        renderAttachQueue('editAttachQueue', 'editDocAttachList');
+        if (state.currentDoc && state.currentDoc.doc_id === docId) {
+          if (typeof renderReviewHeader === 'function') renderReviewHeader();
+          if (typeof renderFileTabs === 'function') renderFileTabs();
+        }
         renderDashboardTable();
         closeModal('editDocModal');
-        showToast('บันทึกการแก้ไขรายละเอียดเรื่องเรียบร้อยแล้ว');
+        if (attFail > 0) {
+          showToast(`บันทึกเรื่องแล้ว และอัปโหลดเอกสารแนบสำเร็จ ${attOk}/${attachQueue.length} ไฟล์`);
+        } else if (attOk > 0) {
+          showToast(`บันทึกการแก้ไขและเพิ่มเอกสารแนบ ${attOk} ไฟล์เรียบร้อยแล้ว`);
+        } else {
+          showToast('บันทึกการแก้ไขรายละเอียดเรื่องเรียบร้อยแล้ว');
+        }
       } else {
         showToast((res && res.error) || 'บันทึกการแก้ไขไม่สำเร็จ');
       }
@@ -9051,7 +9167,10 @@
   }
 
   async function deleteDoc(docId) {
-    const doc = state.documents.find(d => d.doc_id === docId);
+    if (!docId) return;
+    const doc = (state.currentDoc && state.currentDoc.doc_id === docId)
+      ? state.currentDoc
+      : (state.documents || []).find(d => d.doc_id === docId);
     const title = doc ? doc.title : docId;
     const ok = await appConfirm({
       title: 'ยืนยันการลบเรื่อง',
@@ -9063,8 +9182,19 @@
     showLoading('กำลังลบเอกสาร...');
     try {
       const res = await callGas('apiDeleteDocument', state.token, docId);
-      if (res.ok) { showToast('ลบเอกสารเรียบร้อยแล้ว'); await loadDashboard(); }
-      else showToast(res.error);
+      if (res.ok) {
+        safeStore.remove(DASH_CACHE_KEY);
+        closeModal('editDocModal');
+        showToast('ลบเอกสารเรียบร้อยแล้ว');
+        if (state.currentDoc && state.currentDoc.doc_id === docId) {
+          state.currentDoc = null;
+          showDashboard();
+        } else {
+          await loadDashboard(false, true);
+        }
+      } else {
+        showToast(res.error);
+      }
     } catch (err) { showToast(err.message); }
     finally { hideLoading(); }
   }
@@ -9925,8 +10055,14 @@
         revUpTxt.textContent = isReviseState ? `อัปร่างแก้ไข (v${Number(d.current_version || 1) + 1})` : 'อัปร่างใหม่';
       }
     }
+    const addAttHeadBtn = document.getElementById('btnAddAttachmentHead');
+    if (addAttHeadBtn) addAttHeadBtn.classList.toggle('hidden', !(isOwner || isAdmin));
     const mobUpDraft = document.getElementById('mobMoreUploadDraft');
     if (mobUpDraft) mobUpDraft.classList.toggle('hidden', !(isOwner || isAdmin));
+    const mobAddAtt = document.getElementById('mobMoreAddAttach');
+    if (mobAddAtt) mobAddAtt.classList.toggle('hidden', !(isOwner || isAdmin));
+    const mobDelDoc = document.getElementById('mobMoreDeleteDoc');
+    if (mobDelDoc) mobDelDoc.classList.toggle('hidden', !(isOwner || isAdmin));
     const mobActUpDraft = document.getElementById('mobActUploadDraft');
     const mobActUpDraftTxt = document.getElementById('mobActUploadDraftTxt');
     if (mobActUpDraft) mobActUpDraft.classList.toggle('hidden', !(isOwner || isAdmin));
@@ -11837,6 +11973,12 @@
       if (res.ok) {
         target.file_name = res.file_name;
         renderFileTabs();
+        if (state.currentDoc && typeof renderEditDocExistingAttachments === 'function') {
+          const editModal = document.getElementById('editDocModal');
+          if (editModal && !editModal.classList.contains('hidden')) {
+            renderEditDocExistingAttachments(state.currentDoc.doc_id);
+          }
+        }
         showToast('แก้ไขชื่อเอกสารแนบเรียบร้อยแล้ว');
       } else {
         showToast(res.error);
@@ -11873,6 +12015,12 @@
           if (nextFile) await selectFile(nextFile.file_id);
         } else {
           renderFileTabs();
+        }
+        if (state.currentDoc && typeof renderEditDocExistingAttachments === 'function') {
+          const editModal = document.getElementById('editDocModal');
+          if (editModal && !editModal.classList.contains('hidden')) {
+            renderEditDocExistingAttachments(state.currentDoc.doc_id);
+          }
         }
         showToast('ลบเอกสารแนบเรียบร้อยแล้ว');
       } else {
