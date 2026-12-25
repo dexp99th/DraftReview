@@ -9182,6 +9182,8 @@
       create: { label: 'สร้างเรื่องส่งตรวจ', cls: 'is-create' },
       upload_draft: { label: 'อัปโหลดร่างฉบับใหม่', cls: 'is-upload' },
       upload_attachment: { label: 'แนบเอกสารเพิ่ม', cls: 'is-upload' },
+      delete_draft: { label: 'ลบร่างก่อนหน้า', cls: 'is-archive' },
+      delete_attachment: { label: 'ลบเอกสารแนบ', cls: 'is-archive' },
       status_change: { label: 'อัปเดตสถานะ', cls: 'is-status' },
       update_meta: { label: 'แก้ไขรายละเอียดเรื่อง', cls: 'is-meta' },
       archive: { label: 'เก็บเข้าคลังเอกสาร', cls: 'is-archive' },
@@ -10527,20 +10529,25 @@
     if (!panel) return;
     const totalFiles = drafts.length + attaches.length;
 
-    const draftItemsHtml = drafts.map((f) => {
+    const canManage = canManageDocFiles();
+    const draftItemsHtml = drafts.map((f, idx) => {
       const fid = safeIdAttr(f.file_id);
       const active = state.activeFile && state.activeFile.file_id === f.file_id ? 'active' : '';
       const cnt = countUnresolvedForFile(f.file_id);
+      const canDelOldDraft = canManage && drafts.length > 1 && idx > 0;
       return `
         <div class="sf-item is-draft ${active}" onclick="selectFile('${fid}')" title="${escapeHtml(f.file_name)}">
           ${FILE_ICONS.doc}
           <span class="sf-name">${escapeHtml(formatDraftLabel(f, drafts))}</span>
           ${cnt > 0 ? `<span class="tab-count-dot">${cnt}</span>` : ''}
+          ${canDelOldDraft ? `
+            <span class="sf-actions" onclick="event.stopPropagation()">
+              <button type="button" class="sf-icon-btn danger" onclick="deleteDraftFile('${fid}')" title="ลบร่างก่อนหน้า v.${Number(f.version || 1)}">${FILE_ICONS.trash}</button>
+            </span>
+          ` : ''}
         </div>
       `;
     }).join('');
-
-    const canManage = canManageDocFiles();
     const attachItemsHtml = attaches.map((f, idx) => {
       const fid = safeIdAttr(f.file_id);
       const active = state.activeFile && state.activeFile.file_id === f.file_id ? 'active' : '';
@@ -10630,11 +10637,17 @@
           const fid = safeIdAttr(f.file_id);
           const active = state.activeFile && state.activeFile.file_id === f.file_id ? 'active' : '';
           const cnt = countUnresolvedForFile(f.file_id);
+          const canDelOldDraft = canManage && drafts.length > 1 && idx > 0;
           return `
             <div class="file-dd-item is-draft ${active}" onclick="closeAllFileDropdowns(); selectFile('${fid}')">
               <span class="file-dd-idx">${idx === 0 ? `v${f.version}` : `v.${f.version}`}</span>
               <span class="file-dd-name">${escapeHtml(formatDraftLabel(f, drafts))} • ${escapeHtml(f.file_name)}</span>
               ${cnt > 0 ? `<span class="tab-count-dot">${cnt}</span>` : ''}
+              ${canDelOldDraft ? `
+                <span class="chip-actions" onclick="event.stopPropagation()">
+                  <button type="button" class="chip-icon-btn danger" onclick="closeAllFileDropdowns(); deleteDraftFile('${fid}')" title="ลบร่างก่อนหน้า v.${Number(f.version || 1)}">${FILE_ICONS.trash}</button>
+                </span>
+              ` : ''}
             </div>
           `;
         }).join('');
@@ -12015,6 +12028,73 @@
           }
         }
         showToast('แก้ไขชื่อเอกสารแนบเรียบร้อยแล้ว');
+      } else {
+        showToast(res.error);
+      }
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      hideLoading();
+    }
+  }
+
+  async function deleteDraftFile(fileId) {
+    const drafts = getSortedDrafts();
+    const target = drafts.find(f => f.file_id === fileId);
+    if (!target) return;
+    if (drafts.length <= 1 || (drafts[0] && drafts[0].file_id === fileId)) {
+      showToast('ไม่สามารถลบร่างหลักเวอร์ชันล่าสุดได้ (ลบได้เฉพาะร่างก่อนหน้า)');
+      return;
+    }
+    const label = formatDraftLabel(target, drafts);
+    const ok = await appConfirm({
+      title: 'ยืนยันการลบร่างก่อนหน้า',
+      message: `ต้องการลบ "${label}" (${target.file_name}) พร้อมรอยวงทั้งหมดในเวอร์ชันนี้หรือไม่? (ไฟล์ใน Drive จะถูกย้ายลงถังขยะ)`,
+      confirmText: 'ลบร่างก่อนหน้า',
+      variant: 'danger'
+    });
+    if (!ok) return;
+
+    showLoading('กำลังลบร่างก่อนหน้า...');
+    try {
+      const res = await callGas('apiDeleteFile', state.token, fileId);
+      if (res.ok) {
+        state.currentFiles = state.currentFiles.filter(f => f.file_id !== fileId);
+        state.currentAnnotations = state.currentAnnotations.filter(a => a.file_id !== fileId);
+        delete state.fileCache[fileId];
+        if (state.currentDoc && Array.isArray(res.history)) {
+          state.currentDoc.history = res.history;
+        }
+
+        const remDrafts = getSortedDrafts();
+        if (state.activeFile && state.activeFile.file_id === fileId) {
+          if (remDrafts.length < 2 && state.compareMode) closeCompareModeSilent();
+          const nextFile = remDrafts[0] || state.currentFiles[0];
+          if (nextFile) await selectFile(nextFile.file_id);
+        } else {
+          if (state.compareMode) {
+            if (remDrafts.length < 2) {
+              closeCompareModeSilent();
+              if (state.activeFile && !isWordFile(state.activeFile)) await fitWidth();
+            } else if (state.compareFileId === fileId) {
+              const nextCmp = pickDefaultCompareDraftId(state.activeFile);
+              if (nextCmp) await loadCompareFile(nextCmp);
+            }
+          }
+          renderFileTabs();
+          syncCompareControlsUI();
+          if (state.activeFile && state.activeFile.file_type === 'draft') {
+            const hasPrev = remDrafts.some(d => d.version === state.activeFile.version - 1);
+            document.getElementById('overlayPrevWrap').classList.toggle('hidden', !hasPrev);
+            const mobOv = document.getElementById('mobMoreOverlayPrev');
+            if (mobOv) mobOv.classList.toggle('hidden', !hasPrev);
+            if (!hasPrev) {
+              document.getElementById('chkOverlayPrev').checked = false;
+              redrawAnnotations();
+            }
+          }
+        }
+        showToast(`ลบ "${label}" เรียบร้อยแล้ว`);
       } else {
         showToast(res.error);
       }
