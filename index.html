@@ -2227,6 +2227,61 @@
       height: 12px;
     }
 
+    .sf-sec-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+
+    .sf-sec-add svg {
+      width: 11px;
+      height: 11px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sf-sec-add.is-draft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(229, 114, 0, 0.35);
+    }
+
+    .sf-sec-add.is-draft:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sf-sec-add.is-attach {
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent-attach);
+      border: 1px solid rgba(37, 99, 235, 0.32);
+    }
+
+    .sf-sec-add.is-attach:hover {
+      background: var(--accent-attach);
+      color: #fff;
+      border-color: var(--accent-attach);
+    }
+
+    .sf-empty-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      text-align: center;
+    }
+
     .stage-split-host {
       flex: 1;
       min-height: 0;
@@ -6416,14 +6471,6 @@
           <svg class="ui-ico" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
           <span>แก้ไขรายละเอียดเรื่อง</span>
         </button>
-        <button type="button" id="mobMoreUploadDraft" class="mob-menu-item hidden" onclick="closeMobPopovers(); openUploadModal('draft')">
-          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <span>อัปโหลดร่างแก้ไข (v ใหม่)</span>
-        </button>
-        <button type="button" id="mobMoreAddAttach" class="mob-menu-item hidden" onclick="closeMobPopovers(); openUploadModal('attachment')">
-          <svg class="ui-ico" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-          <span>เพิ่มเอกสารแนบ</span>
-        </button>
         <button type="button" id="mobMoreArchiveDoc" class="mob-menu-item hidden" onclick="closeMobPopovers(); toggleCurrentDocArchive()">
           <svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
           <span id="mobMoreArchiveLabel">เก็บเข้าคลัง</span>
@@ -6491,8 +6538,7 @@
           <button type="button" id="btnDocHistory" class="btn-sm" onclick="openDocHistoryModal()" title="ดูประวัติการดำเนินการเอกสารนี้"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><span>ประวัติ</span></button>
           <button type="button" id="btnToggleArchiveDoc" class="btn-sm hidden" onclick="toggleCurrentDocArchive()" title="เก็บเข้าคลังหรือนำออกจากคลัง"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span id="btnToggleArchiveDocTxt">เก็บเข้าคลัง</span></button>
           <button id="btnEditDocMeta" class="btn-sm hidden" onclick="openEditDocModal(state.currentDoc && state.currentDoc.doc_id)">แก้ไขเรื่อง</button>
-          <button type="button" id="btnUploadRevision" class="btn-sm btn-revision hidden" onclick="openUploadModal('draft')" title="อัปโหลดร่างหนังสือฉบับแก้ไขเป็นเวอร์ชันใหม่ (เก็บเวอร์ชันเดิมไว้เทียบดูได้)"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span id="btnUploadRevisionTxt">อัปร่างใหม่</span></button>
-          <button type="button" id="btnAddAttachmentHead" class="btn-sm hidden" onclick="openUploadModal('attachment')" title="เพิ่มเอกสารแนบ / สิ่งที่ส่งมาด้วยเข้าเรื่องนี้"><svg class="ui-ico" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><span>แนบเพิ่ม</span></button>
+          <button type="button" id="btnUploadRevision" class="btn-sm btn-primary hidden" onclick="openUploadModal('draft')" title="อัปโหลดร่างหนังสือฉบับแก้ไขเป็นเวอร์ชันใหม่ (เก็บเวอร์ชันเดิมไว้เทียบดูได้)"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span id="btnUploadRevisionTxt">อัปร่างแก้ไข</span></button>
           <button class="btn-sm" onclick="copyCurrentDocLink()">คัดลอกลิงก์</button>
           <button id="btnStatusWait" class="btn-sm btn-primary hidden"
             onclick="changeDocStatus('รอตรวจ', this)">ส่งตรวจอีกครั้ง</button>
@@ -10046,26 +10092,18 @@
     if (editMetaBtn) editMetaBtn.classList.toggle('hidden', !(isOwner || isAdmin));
     const revUpBtn = document.getElementById('btnUploadRevision');
     const revUpTxt = document.getElementById('btnUploadRevisionTxt');
+    const isReviseState = d.status === 'ส่งกลับแก้ไข';
     if (revUpBtn) {
-      revUpBtn.classList.toggle('hidden', !(isOwner || isAdmin));
-      const isReviseState = d.status === 'ส่งกลับแก้ไข';
-      revUpBtn.className = isReviseState ? 'btn-sm btn-primary' : 'btn-sm btn-revision';
-      if (!(isOwner || isAdmin)) revUpBtn.classList.add('hidden');
+      revUpBtn.classList.toggle('hidden', !((isOwner || isAdmin) && isReviseState));
       if (revUpTxt) {
-        revUpTxt.textContent = isReviseState ? `อัปร่างแก้ไข (v${Number(d.current_version || 1) + 1})` : 'อัปร่างใหม่';
+        revUpTxt.textContent = `อัปร่างแก้ไข (v${Number(d.current_version || 1) + 1})`;
       }
     }
-    const addAttHeadBtn = document.getElementById('btnAddAttachmentHead');
-    if (addAttHeadBtn) addAttHeadBtn.classList.toggle('hidden', !(isOwner || isAdmin));
-    const mobUpDraft = document.getElementById('mobMoreUploadDraft');
-    if (mobUpDraft) mobUpDraft.classList.toggle('hidden', !(isOwner || isAdmin));
-    const mobAddAtt = document.getElementById('mobMoreAddAttach');
-    if (mobAddAtt) mobAddAtt.classList.toggle('hidden', !(isOwner || isAdmin));
     const mobDelDoc = document.getElementById('mobMoreDeleteDoc');
     if (mobDelDoc) mobDelDoc.classList.toggle('hidden', !(isOwner || isAdmin));
     const mobActUpDraft = document.getElementById('mobActUploadDraft');
     const mobActUpDraftTxt = document.getElementById('mobActUploadDraftTxt');
-    if (mobActUpDraft) mobActUpDraft.classList.toggle('hidden', !(isOwner || isAdmin));
+    if (mobActUpDraft) mobActUpDraft.classList.toggle('hidden', !((isOwner || isAdmin) && isReviseState));
     if (mobActUpDraftTxt) mobActUpDraftTxt.textContent = `อัปโหลดร่างแก้ไข (v${Number(d.current_version || 1) + 1})`;
     const showArchCtrl = (isOwner || isAdmin) && (Boolean(d.archived) || d.status === 'ผ่านแล้ว');
     const archBtn = document.getElementById('btnToggleArchiveDoc');
@@ -10537,27 +10575,24 @@
           <span>ไฟล์เอกสาร</span>
           <span class="badge badge-role">${totalFiles} ไฟล์</span>
         </div>
-        ${canManage ? `
-          <div class="sf-head-actions">
-            <button type="button" class="sf-mini-add" onclick="openUploadModal('draft')" title="อัปโหลดร่างแก้ไข (v ใหม่)">${FILE_ICONS.plus}<span>ร่างใหม่</span></button>
-            <button type="button" class="sf-mini-add" onclick="openUploadModal('attachment')" title="เพิ่มเอกสารแนบ">${FILE_ICONS.plus}<span>แนบใหม่</span></button>
-          </div>
-        ` : ''}
       </div>
       <div class="sf-body">
         ${drafts.length > 0 ? `
           <div class="sf-group-label">
-            <span>ร่างหนังสือ${drafts.length > 1 ? ` (${drafts.length} เวอร์ชัน)` : ''}</span>
-            ${drafts.length >= 2 ? `<button type="button" class="sf-compare-btn ${state.compareMode ? 'active' : ''}" onclick="toggleCompareMode()" title="เปิดหน้าจอเทียบดูร่างเดิมคู่กับร่างปัจจุบัน">${UI_ICONS.compare}<span>${state.compareMode ? 'กำลังเทียบคู่' : 'เทียบคู่'}</span></button>` : ''}
+            <span>ร่างหนังสือ${drafts.length > 1 ? ` (${drafts.length})` : ''}</span>
+            ${canManage ? `<button type="button" class="sf-sec-add is-draft" onclick="openUploadModal('draft')" title="อัปโหลดร่างฉบับแก้ไข (v ถัดไป)">${FILE_ICONS.plus}<span>ร่างใหม่</span></button>` : ''}
           </div>
           ${draftItemsHtml}
         ` : ''}
-        ${attaches.length > 0 ? `
-          <div class="sf-group-label" style="margin-top:4px;">
+        ${(attaches.length > 0 || canManage) ? `
+          <div class="sf-group-label" style="margin-top:6px;">
             <span>เอกสารแนบ (${attaches.length})</span>
-            ${attaches.length > 1 && canManage ? `<span class="sf-group-hint">ลาก ⋮⋮ เพื่อเรียง</span>` : ''}
+            ${canManage ? `<button type="button" class="sf-sec-add is-attach" onclick="openUploadModal('attachment')" title="เพิ่มเอกสารแนบ / สิ่งที่ส่งมาด้วย">${FILE_ICONS.plus}<span>แนบเพิ่ม</span></button>` : ''}
           </div>
-          ${attachItemsHtml}
+          ${attaches.length > 0
+            ? attachItemsHtml
+            : `<div class="sf-empty-note">ยังไม่มีเอกสารแนบ</div>`
+          }
         ` : ''}
       </div>
     `;
@@ -10698,7 +10733,7 @@
       ${canManage ? `
         <div class="file-strip-actions">
           <button type="button" class="file-add-btn" onclick="openUploadModal('draft')" title="อัปโหลดร่างแก้ไข (v ใหม่)">${FILE_ICONS.plus}<span>ร่างใหม่</span></button>
-          <button type="button" class="file-add-btn" onclick="openUploadModal('attachment')" title="เพิ่มเอกสารแนบ">${FILE_ICONS.plus}<span>แนบใหม่</span></button>
+          <button type="button" class="file-add-btn" onclick="openUploadModal('attachment')" title="เพิ่มเอกสารแนบ">${FILE_ICONS.plus}<span>แนบเพิ่ม</span></button>
         </div>
       ` : ''}
     `;
